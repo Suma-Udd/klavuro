@@ -2,16 +2,6 @@
    Each look is a falling note: it drops in, opens up under your finger, and when you pick it
    it grows until it is the page. */
 
-/* nudge a video towards a time without a visible jump */
-function follow(v, t) {
-  if (v.readyState < 3 || v.seeking) return;
-  const len = v.duration;
-  let off = t - v.currentTime;
-  off -= Math.round(off / len) * len;
-  if (Math.abs(off) > .3) { v.currentTime = t % len; v.playbackRate = 1; }
-  else v.playbackRate = Math.abs(off) > .04 ? 1 + Math.sign(off) * .06 : 1;
-}
-
 /* the shared video holds only the slice of each look that its strip can ever show:
    size of the whole picture, size of a slice, how far down it starts, and where each one starts */
 const CUT = {

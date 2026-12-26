@@ -1,10 +1,22 @@
+/* nudge a video towards a time without a visible jump */
+function follow(v, t) {
+  if (v.readyState < 3 || v.seeking) return;
+  const len = v.duration;
+  let off = t - v.currentTime;
+  off -= Math.round(off / len) * len;
+  if (Math.abs(off) > .3) { v.currentTime = t % len; v.playbackRate = 1; }
+  else v.playbackRate = Math.abs(off) > .04 ? 1 + Math.sign(off) * .06 : 1;
+}
+
 {
 const $ = s => document.querySelector(s), root = document.documentElement;
 const MADE = 'v6'; // folder of the current renders, a new name so nobody sees old ones from their cache
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tall = matchMedia('(max-width: 640px)');
+const touch = root.classList.contains('touch');
+const tall = matchMedia('(max-width: 640px)'), upright = matchMedia('(orientation: portrait)');
+const shapeNow = () => tall.matches ? 'tall' : touch && upright.matches ? 'mid' : 'wide';
 const tune = $('#tune'), stage = $('#stage'), sound = $('#sound');
-let look = 'moonlit', main = null;
+let look = 'moonlit', main = null, topSeen = true, topNear = true, stale = false;
 
 /* ---- the top video ---- */
 const make = src => {
@@ -17,17 +29,18 @@ const make = src => {
 };
 const file = (id, shape) => `video/${MADE}/${id}-${shape}.mp4`;
 const moving = () => !calm || !tune.paused;
-const start = v => { if (moving()) v.play().catch(() => {}); };
+const start = v => { if (moving()) { v.dataset.run = ''; v.play().catch(() => {}); } };
+const stop = v => { delete v.dataset.run; v.pause(); };
 
 /* the new look fades in at the same beat, then the old one goes */
 function show(given) {
-  const old = main, shape = tall.matches ? 'tall' : 'wide', v = given || make(file(look, shape));
+  const old = main, shape = shapeNow(), v = given || make(file(look, shape));
   if (!given) v.poster = `img/${MADE}/first-${look}-${shape}.jpg`;
   main = v;
   stage.append(v);
   const now = () => !tune.paused ? tune.currentTime : ten.now() ?? (old ? old.currentTime : 0);
   if (given) start(v);
-  else v.addEventListener('loadedmetadata', () => { if (now()) v.currentTime = now(); start(v); }, { once: true });
+  else v.addEventListener('loadedmetadata', () => { if (now()) v.currentTime = now(); if (topSeen) start(v); }, { once: true });
   const ready = () => {
     if (main !== v) return v.remove();
     v.classList.add('on');
@@ -36,10 +49,13 @@ function show(given) {
   if (old && v.readyState < 3) v.addEventListener('canplay', ready, { once: true }); else ready();
 }
 tall.addEventListener('change', () => show());
+if (touch) upright.addEventListener('change', () => { if (!tall.matches) show(); });
+/* phones that save power only let videos start after a touch */
+if (touch && !calm) addEventListener('touchend', () => { for (const v of document.querySelectorAll('video[data-run]')) if (v.paused) v.play().catch(() => {}); }, { passive: true });
 
-/* ---- looks: looks.js draws the ten of them and says which one was picked ---- */
-const ten = tenLooks({
-  made: MADE, look, calm, tall, file, make,
+/* ---- looks: looks.js or deck.js shows the ten of them and says which one was picked ---- */
+const ten = (touch ? deck : tenLooks)({
+  made: MADE, look, calm, tall, file, make, start, stop, tune,
   time: hidden => !tune.paused ? tune.currentTime : hidden || !main || main.readyState < 3 || main.paused ? null : main.currentTime,
   covered(yes, t) {
     if (yes) return main.pause();
@@ -50,8 +66,8 @@ const ten = tenLooks({
     look = id;
     root.dataset.look = look;
     $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
-    show(video);
-    if (scanVideo) loadScan();
+    if (touch && !topNear) stale = true; else show(video);
+    if (scanVideo && (seen || !touch)) loadScan(); else scanVideo = null;
   },
 });
 
@@ -73,7 +89,7 @@ sound.addEventListener('click', async () => {
 setInterval(() => { if (!tune.paused && main && !main.paused) follow(main, tune.currentTime); }, 400);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (!tune.paused) { tune.pause(); label(false); } }
-  else if (main && !ten.hides()) start(main);
+  else if (main && topSeen && !ten.hides()) start(main);
 });
 
 /* ---- dots and picture ---- */
@@ -84,7 +100,7 @@ function loadScan() {
   v.poster = `img/${MADE}/first-${look}-tall.jpg`;
   $('.scan-pic').replaceChildren(v);
   scanVideo = v;
-  if (seen && !calm) v.play().catch(() => {});
+  if (seen && !calm) start(v);
 }
 line.addEventListener('input', () => { touched = true; scan.style.setProperty('--y', line.value + '%'); });
 /* a tap anywhere puts the line there, a range input alone only reads sideways */
@@ -112,21 +128,89 @@ new IntersectionObserver(([e]) => {
   seen = e.isIntersecting;
   if (seen && !scanVideo) loadScan();
   if (!scanVideo) return;
-  if (seen && !calm) { scanVideo.play().catch(() => {}); requestAnimationFrame(drift); }
-  else scanVideo.pause();
-}, { rootMargin: '200px' }).observe(scan);
+  if (seen && !calm) { start(scanVideo); requestAnimationFrame(drift); }
+  else stop(scanVideo);
+}, { rootMargin: touch ? '60px' : '200px' }).observe(scan);
 
 /* no point playing the top video while it's out of sight, unless you hear it */
 new IntersectionObserver(([e]) => {
+  topSeen = touch ? e.intersectionRatio > .2 : e.isIntersecting;
   if (!main) return;
-  if (e.isIntersecting) { if (!ten.hides()) start(main); } else if (tune.paused) main.pause();
-}).observe(stage);
+  if (topSeen) { if (!ten.hides()) start(main); } else if (touch || tune.paused) stop(main);
+}, { threshold: touch ? [0, .2, .21] : 0 }).observe(stage);
+/* a look picked further down only loads up here once you come back */
+if (touch) new IntersectionObserver(([e]) => { topNear = e.isIntersecting; if (topNear && stale) { stale = false; stage.replaceChildren(); main = null; show(); } }, { rootMargin: '300px 0px 0px' }).observe(stage);
 
 show();
 ten.start();
 /* the ten looks load once the top video has enough to keep going */
 if (calm) addEventListener('load', ten.load, { once: true });
 else main.addEventListener('canplaythrough', ten.load, { once: true });
+
+/* ---- shapes: the frame turns into the next shape, the song goes on at the same second ---- */
+{
+  const box = $('.morph'), frame = $('.frame'), tabs = $('.tabs'), all = [...tabs.children], films = {};
+  const size = { wide: [16, 9], phone: [9, 16], square: [1, 1] };
+  let at = -1, near = false;
+  const film = i => { const s = all[i].dataset.shape; return films[s] ??= Object.assign(make(`video/${MADE}/shape-${s}.mp4`), { poster: `img/${MADE}/shape-${s}.jpg` }); };
+  const fit = () => {
+    const [w, h] = size[all[at].dataset.shape], k = Math.min(box.clientWidth / w, box.clientHeight / h);
+    frame.style.width = w * k + 'px'; frame.style.height = h * k + 'px';
+  };
+  const go = i => {
+    if (i === at) return;
+    const old = at < 0 ? null : film(at), v = film(i);
+    all[at]?.classList.remove('now'); all[at]?.setAttribute('aria-pressed', false);
+    at = i;
+    all[i].classList.add('now'); all[i].setAttribute('aria-pressed', true);
+    fit();
+    frame.append(v);
+    const sync = () => { if (old && v.readyState) v.currentTime = old.currentTime; if (near) start(v); };
+    if (v.readyState) sync(); else v.addEventListener('loadedmetadata', sync, { once: true });
+    const ready = () => { if (at !== i) return; v.classList.add('on'); if (old) { old.classList.remove('on'); stop(old); } };
+    if (!old || v.readyState > 2) ready(); else v.addEventListener('canplay', ready, { once: true });
+  };
+  all.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  if (!calm) tabs.addEventListener('animationend', () => go((at + 1) % 3));
+  new ResizeObserver(() => { if (at >= 0) { frame.style.transition = 'none'; fit(); frame.offsetWidth; frame.style.transition = ''; } }).observe(box);
+  new IntersectionObserver(([e]) => {
+    near = e.isIntersecting;
+    if (near && at < 0) go(0);
+    if (at < 0) return;
+    if (near) start(film(at)); else stop(film(at));
+    tabs.classList.toggle('go', near && !calm);
+  }, { rootMargin: '-10% 0px' }).observe(box);
+}
+
+/* ---- the app: a film of the window, the three steps follow it ---- */
+{
+  const box = $('#film'), steps = [...document.querySelectorAll('#steps button')], small = matchMedia('(max-width: 699px)');
+  const CUES = [0, 7.2, 15.2]; // where each step starts, in seconds
+  let v = null, near = false, loop = 0;
+  const load = () => {
+    const name = small.matches ? 'app-tall' : 'app-wide';
+    v = Object.assign(make(`video/${MADE}/${name}.mp4`), { poster: `img/${MADE}/${name}.jpg` });
+    box.replaceChildren(v);
+    if (near) start(v);
+  };
+  const tell = () => {
+    const t = v.currentTime, len = v.duration || 22;
+    steps.forEach((b, i) => {
+      const f = Math.max(0, Math.min(1, (t - CUES[i]) / ((CUES[i + 1] ?? len) - CUES[i])));
+      b.style.setProperty('--done', f.toFixed(3));
+      b.classList.toggle('now', f > 0 && f < 1);
+    });
+    if (near && !calm) loop = requestAnimationFrame(tell);
+  };
+  steps.forEach((b, i) => b.addEventListener('click', () => { if (!v) load(); v.currentTime = CUES[i] + .05; if (calm) v.addEventListener('seeked', tell, { once: true }); }));
+  small.addEventListener('change', () => { if (v) load(); });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !v) load(); }, { rootMargin: '500px' }).observe(box);
+  new IntersectionObserver(([e]) => {
+    near = e.isIntersecting; cancelAnimationFrame(loop);
+    if (!v) load();
+    if (near) { start(v); tell(); } else stop(v);
+  }).observe(box);
+}
 
 /* ---- the right download ---- */
 const get = $('#get'), ua = navigator.userAgent;
@@ -135,15 +219,16 @@ if (phone) {
   get.textContent = 'Send to my computer';
   get.href = '#download';
   $('#fine').textContent = 'Klavuro is a free app for Windows, Mac and Linux.';
+  /* the browser inside Instagram and TikTok often can't share or copy, so there's always the address to read */
+  const say = text => { $('#fine').textContent = text; };
   get.addEventListener('click', async e => {
     e.preventDefault();
-    const url = location.href.split('#')[0];
-    try {
-      if (navigator.share) await navigator.share({ title: 'Klavuro', url });
-      else { await navigator.clipboard.writeText(url); $('#fine').textContent = 'Link copied. Open it on your computer.'; }
-    } catch (err) {
-      if (err.name !== 'AbortError') location.hash = 'download';
+    const url = 'https://klavuro.online/';
+    if (navigator.share) {
+      try { return await navigator.share({ title: 'Klavuro', url }); } catch (err) { if (err.name === 'AbortError') return; }
     }
+    try { await navigator.clipboard.writeText(url); say('Link copied. Open it on your computer.'); }
+    catch { say('Open klavuro.online on your computer.'); }
   });
 } else if (/Windows/.test(ua)) { get.textContent = 'Download for Windows'; get.dataset.file = 'windows-x64-Setup.exe'; }
 else if (/Macintosh/.test(ua)) { get.textContent = 'Download for Mac'; get.href = '#download'; }
