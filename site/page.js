@@ -234,6 +234,24 @@ if (phone) {
 else if (/Macintosh/.test(ua)) { get.textContent = 'Download for Mac'; get.href = '#download'; }
 else if (/Linux/.test(ua)) { get.textContent = 'Download for Linux'; get.dataset.file = 'linux-x64.tar.gz'; }
 
+/* ---- support: a small button at the top, and a thank you card once a download really starts ---- */
+const SUPPORT = 'https://ko-fi.com/sumayer'; // address of the donation page, nothing shows while it's empty
+const thanks = $('#thanks');
+if (SUPPORT) {
+  for (const a of document.querySelectorAll('[data-give]')) { a.href = SUPPORT; a.hidden = false; }
+  let asked = false;
+  const away = () => { thanks.classList.remove('on'); setTimeout(() => { thanks.hidden = true; }, calm ? 0 : 400); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-file]');
+    /* only for the file itself, the release page is somewhere else */
+    if (!a || asked || !a.href.includes('/releases/download/')) return;
+    asked = true;
+    setTimeout(() => { thanks.hidden = false; thanks.offsetWidth; thanks.classList.add('on'); }, 900);
+  });
+  thanks.addEventListener('click', e => { if (e.target.closest('a,button')) away(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && asked) away(); });
+}
+
 /* ---- questions: one open at a time, and they slide ---- */
 const asks = [...document.querySelectorAll('.ask details')];
 const slide = (d, open) => {
