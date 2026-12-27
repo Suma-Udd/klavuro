@@ -258,7 +258,7 @@ if (SUPPORT) {
 
 /* ---- Windows: what to click when it doesn't know the app, shown as soon as the download starts ---- */
 {
-  const box = $('#first'), scene = box.querySelector('.scene'), lines = box.querySelectorAll('.say span');
+  const box = $('#first'), scene = box.querySelector('.scene'), lines = box.querySelectorAll('.steps span');
   /* one moment after the other: name, how long it stays, which line, where the mouse goes */
   const PLAY = [
     ['file', 1700, 0, 'img'], ['file tap', 260, 0, 'img'],
