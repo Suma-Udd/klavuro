@@ -24,8 +24,8 @@ Pick an audio or video file (mp3, wav, m4a, mp4, mov and more) and Klavuro figur
 
 It listens with a model made only for piano, which also hears the sustain pedal and how hard each key was hit. The app downloads it once, the first time you use a recording, so you need internet for that.
 
-- **Windows** uses Transkun (58 MB). In our tests it got about 99% of note starts right on clean recordings, and 93% on phone recordings in an echoey room.
-- **Mac and Linux** use ByteDance's piano transcription (about 150 MB), which gets around 96% right on clean recordings. Without internet they fall back to Basic Pitch, a smaller listener that's a lot less accurate on piano.
+- **Windows and Mac** use Transkun (58 MB). In our tests it got about 99% of note starts right on clean recordings, and 93% on phone recordings in an echoey room.
+- **Linux** uses ByteDance's piano transcription (about 150 MB), which gets around 96% right on clean recordings. Without internet it falls back to Basic Pitch, a smaller listener that's a lot less accurate on piano.
 
 Be realistic about this part though. **A MIDI file is exact, a recording is a very good guess.** Phone recordings, TikTok or YouTube rips, a lot of room echo, singing or other instruments in the background all make it miss some quiet notes and invent a few that weren't there. For the best result, record just the piano in a quiet room, or use MIDI if your piano can make one.
 

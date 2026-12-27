@@ -81,7 +81,7 @@
     </td>
     <td valign="top">
       <h3>🔄 Updates itself</h3>
-      Click <b>Check for updates</b> in the app. On Windows it downloads, installs and reopens in one go.
+      Click <b>Check for updates</b> in the app. On Windows and Mac it downloads, installs and reopens in one go.
     </td>
   </tr>
 </table>
@@ -95,7 +95,7 @@
   </picture>
 </p>
 
-<p align="center"><sub>The new Windows app, in dark and light. Mac and Linux still have the older window with the same looks, their new one comes later.</sub></p>
+<p align="center"><sub>The app on Windows, in dark and light. It's the same on a Mac. Linux still has the older window with the same looks, its new one comes later.</sub></p>
 
 ## Get it
 
@@ -116,8 +116,9 @@
     <td valign="top">
       1. Download the <b>mac-arm64.dmg</b><br>
       2. Open it and drag Klavuro onto <b>Applications</b><br>
+      3. The first time, macOS says it doesn't know the app. That's normal, <a href="#good-to-know">here's what to press</a><br>
       <br>
-      Older Intel Mac? Take the <b>mac-x64.dmg</b> instead. Not sure? Apple menu → <b>About This Mac</b>.
+      Needs macOS 13.4 or newer. Older Intel Mac? Take the <b>mac-x64.dmg</b> instead. Not sure? Apple menu → <b>About This Mac</b>.
     </td>
     <td valign="top">
       1. Download the <b>linux-x64.tar.gz</b><br>
@@ -141,7 +142,7 @@
 That's because the app isn't signed by a big company (signing costs money every year). The files on the download page come straight from me, so only get Klavuro from there.
 
 - **Windows:** click **More info**, then **Run anyway**.
-- **Mac:** open Klavuro once, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+- **Mac:** open Klavuro once and press **Done** (not Move to Trash). Then go to **System Settings → Privacy & Security**, scroll down, click **Open Anyway** and confirm.
 
 You only do this once.
 
@@ -151,7 +152,9 @@ You only do this once.
 <summary><b>How do updates work?</b></summary>
 <br>
 
-Klavuro checks for a new version when it opens, and you can check any time with **Check for updates** (in the three dots menu on Windows, under **Create Video** on Mac and Linux). On Windows one click downloads the new version, installs it and reopens the app. On Mac and Linux it opens the download page.
+Klavuro checks for a new version when it opens, and you can check any time with **Check for updates** (in the top left corner on Windows and Mac, under **Create Video** on Linux). On Windows and Mac one click downloads the new version, installs it and reopens the app. On Linux it opens the download page.
+
+Is your Klavuro on the Mac older than 7.7? Then download the new one once and drag it onto Applications, over the old one. From there on it updates itself.
 
 On 0.3.0 or older, download the new version by hand once. After that it's automatic.
 
@@ -191,7 +194,7 @@ curl -LsSf https://raw.githubusercontent.com/Suma-Udd/notefall/main/scripts/inst
     </td>
     <td width="25%" valign="top">
       <h3>🎬 Create Video</h3>
-      Let it render. On Windows the video lands next to your song, on Mac and Linux you pick the place.
+      Let it render. On Windows and Mac the video lands next to your song, on Linux you pick the place.
     </td>
     <td width="25%" valign="top">
       <h3>▶️ Play it</h3>
@@ -234,13 +237,13 @@ Klavuro stands on the shoulders of some great free projects:
 
 | what | who and license |
 | --- | --- |
-| Listening to recordings, Windows | [Transkun](https://github.com/Yujia-Yan/Transkun) by Yujia Yan and Zhiyao Duan, MIT ([notice](docs/licenses/transkun.md)) |
-| Listening to recordings, Mac and Linux | ByteDance's [piano transcription](https://github.com/bytedance/piano_transcription) model by Kong et al., MIT ([notice](docs/licenses/piano-transcription.md)) |
-| Backup listener, Mac and Linux | [Basic Pitch](https://github.com/spotify/basic-pitch) by Spotify, Apache 2.0 |
+| Listening to recordings, Windows and Mac | [Transkun](https://github.com/Yujia-Yan/Transkun) by Yujia Yan and Zhiyao Duan, MIT ([notice](docs/licenses/transkun.md)) |
+| Listening to recordings, Linux | ByteDance's [piano transcription](https://github.com/bytedance/piano_transcription) model by Kong et al., MIT ([notice](docs/licenses/piano-transcription.md)) |
+| Backup listener, Linux | [Basic Pitch](https://github.com/spotify/basic-pitch) by Spotify, Apache 2.0 |
 | Fonts | [Inter](https://rsms.me/inter/), [Kalam](https://fonts.google.com/specimen/Kalam), [Caveat](https://fonts.google.com/specimen/Caveat), [DM Serif Display](https://fonts.google.com/specimen/DM+Serif+Display), [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand), [Nunito](https://fonts.google.com/specimen/Nunito) and [Fredoka](https://fonts.google.com/specimen/Fredoka), all OFL |
 | Reading MIDI | [pretty_midi](https://github.com/craffel/pretty-midi) |
 | Making the video | [FFmpeg](https://ffmpeg.org) |
-| The Windows app | [Tauri](https://tauri.app), [tiny-skia](https://github.com/linebender/tiny-skia) and [ONNX Runtime](https://onnxruntime.ai) |
+| The Windows and Mac app | [Tauri](https://tauri.app), [tiny-skia](https://github.com/linebender/tiny-skia) and [ONNX Runtime](https://onnxruntime.ai) |
 
 <sub>The full licenses of the models and fonts are in [`docs/licenses`](docs/licenses). The app has all the others in its Credits.txt from the next version on.</sub>
 
