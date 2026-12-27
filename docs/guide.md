@@ -49,6 +49,8 @@ One honest limit: with the pedal down nobody can hear the exact moment a finger 
 
 You can put pictures behind the falling notes. Pick one of the five dark looks (Midnight, Sunset, Ocean, Neon or Gold), press **Edit** and then **Add picture**, and add as many as you like.
 
+The editor is a **beta**. It's still being tested, so something can go wrong. If it does, [tell me](https://github.com/Suma-Udd/klavuro/issues/new/choose).
+
 - Drag a picture along the strip to move it in the song, or pull its edges to make it longer or shorter.
 - Drag the video itself to choose which part of the picture shows.
 - Pictures melt softly into each other, and bright ones get a bit darker, so the notes stay easy to see.
