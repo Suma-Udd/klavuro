@@ -29,8 +29,8 @@ body:
     id: version
     attributes:
       label: Klavuro version
-      description: It's next to the name at the top of the app, like 0.5.1.
-      placeholder: "0.5.1"
+      description: Press the round arrow in the top left corner and it says which one you have. On Linux it's next to the name at the top.
+      placeholder: "7.7.0"
   - type: dropdown
     id: input
     attributes:

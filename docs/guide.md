@@ -5,6 +5,8 @@
 - [Where do I get a MIDI file?](#where-do-i-get-a-midi-file)
 - [Using a recording instead](#using-a-recording-instead)
 - [The sustain pedal](#the-sustain-pedal)
+- [Your own pictures](#your-own-pictures)
+- [Your videos](#your-videos)
 - [The settings in the app](#the-settings-in-the-app)
 - [Questions](#questions)
 
@@ -43,6 +45,18 @@ With a recording, the piano model hears the pedal too, so this works there as we
 
 One honest limit: with the pedal down nobody can hear the exact moment a finger left the key, because the note keeps ringing. So the lengths of pedalled notes are a good guess. Before listening Klavuro also corrects a piano that's out of tune. When it's done, **Save as MIDI** keeps what it heard as a MIDI file.
 
+## Your own pictures
+
+On Windows and Mac you can put pictures behind the falling notes. Pick one of the five dark looks (Midnight, Sunset, Ocean, Neon or Gold), press **Pictures**, and add as many as you like.
+
+- Drag a picture along the strip to move it in the song, or pull its edges to make it longer or shorter.
+- Drag the video itself to choose which part of the picture shows.
+- Pictures melt softly into each other, and bright ones get a bit darker, so the notes stay easy to see.
+
+## Your videos
+
+On Windows and Mac, Klavuro remembers every video you make. Press **Your videos** on the start screen to play one again, or **Edit** to open its song with everything how you left it. The list stays on your computer, and taking a video off it never deletes the video itself.
+
 ## The settings in the app
 
 | setting | what it does |
@@ -50,7 +64,7 @@ One honest limit: with the pedal down nobody can hear the exact moment a finger 
 | Format | Phone is 1080 × 1920 for TikTok, Reels and Shorts. YouTube is 1920 × 1080. Square is 1080 × 1080. |
 | Look | Five glowing colour themes and five hand made pages with every note and key named and the chord that's playing. |
 | Title | Text in the top corner. Leave it empty for none. |
-| Sound | **Piano** makes a piano sound from your MIDI. **Recording** uses your own audio or video file. **None** makes a silent video. |
+| Sound | **Piano** plays the notes on a piano, a real Steinway on Windows and Mac. **Recording** uses your own audio or video file. **None** makes a silent video. |
 | Smooth motion | 60 frames a second. Turn it off for 30, which renders twice as fast. |
 | Notes ring with the pedal | See [the sustain pedal](#the-sustain-pedal). |
 | Sparks | The little sparks where notes hit the keys (pencil marks in the Paper look). |
@@ -66,4 +80,4 @@ One honest limit: with the pedal down nobody can hear the exact moment a finger 
 
 **Do I need to install ffmpeg?** No, Klavuro brings its own. If you already have one installed it uses yours.
 
-**Something broke.** Please [open an issue](https://github.com/Suma-Udd/notefall/issues) with the message you got. If it's about a MIDI file, attaching the file helps a lot.
+**Something broke.** Please [open an issue](https://github.com/Suma-Udd/klavuro/issues) with the message you got. If it's about a MIDI file, attaching the file helps a lot.

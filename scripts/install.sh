@@ -1,7 +1,7 @@
 #!/bin/sh
 # Klavuro installer for Mac and Linux.
 #
-#   curl -LsSf https://raw.githubusercontent.com/Suma-Udd/notefall/main/scripts/install.sh | sh
+#   curl -LsSf https://raw.githubusercontent.com/Suma-Udd/klavuro/main/scripts/install.sh | sh
 #
 # Downloads the newest Klavuro from the releases page and adds it to your
 # apps. No admin rights needed. Run it again to update.
@@ -18,7 +18,7 @@ Linux-x86_64)  FILE='linux-x64\.tar\.gz' ;;
 esac
 
 say "Looking for the newest Klavuro"
-URL="$(curl -fsSL https://api.github.com/repos/Suma-Udd/notefall/releases/latest |
+URL="$(curl -fsSL https://api.github.com/repos/Suma-Udd/klavuro/releases/latest |
     grep -o "https://[^\"]*/releases/download/[^\"]*$FILE" | head -n 1)" || true
 [ -n "$URL" ] || stop "Couldn't find the download. Are you online?"
 
@@ -61,7 +61,7 @@ for f in "$APP"/_internal/imageio_ffmpeg/binaries/ffmpeg-linux*; do export NOTEF
 exec "$APP/Klavuro" "\$@"
 SH
     chmod +x "$BIN/klavuro"
-    curl -fsSL -o "$DATA/icons/klavuro.png" https://raw.githubusercontent.com/Suma-Udd/notefall/main/docs/media/logo.png || true
+    curl -fsSL -o "$DATA/icons/klavuro.png" https://raw.githubusercontent.com/Suma-Udd/klavuro/main/docs/media/logo.png || true
     cat > "$DATA/applications/klavuro.desktop" <<DT
 [Desktop Entry]
 Type=Application

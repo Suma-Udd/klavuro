@@ -1,256 +1,125 @@
 <p align="center">
-  <img src="docs/media/banner.png" width="840" alt="Klavuro: piano recording in, notes out">
+  <a href="https://klavuro.online"><picture><source type="image/avif" srcset="docs/media/hero.avif"><img src="docs/media/hero.webp" width="100%" alt="Klavuro turns piano music into falling notes: two hands play the same song in ten different looks"></picture></a>
+</p>
+
+<h1 align="center">Klavuro</h1>
+
+<p align="center">
+  Drop in a recording of someone playing piano, or a MIDI file.<br>
+  You get the notes, and a video of them that's ready to post.
 </p>
 
 <p align="center">
-  <b>Drop in any piano recording. Get the notes, and a video of them.</b><br>
-  An mp3, a phone recording or a clip works. So does a MIDI file, if you have one.
+  <a href="https://klavuro.online/#download"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/buttons/windows-dark.svg"><img src="docs/media/buttons/windows-light.svg" height="46" alt="Download for Windows"></picture></a>
+  &nbsp;
+  <a href="https://klavuro.online/#download"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/buttons/mac-dark.svg"><img src="docs/media/buttons/mac-light.svg" height="46" alt="Download for Mac"></picture></a>
+  &nbsp;
+  <a href="https://klavuro.online/#download"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/buttons/linux-dark.svg"><img src="docs/media/buttons/linux-light.svg" height="46" alt="Download for Linux"></picture></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/Suma-Udd/notefall/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Suma-Udd/notefall?label=version&color=0a84ff&style=flat-square"></a>
-  <a href="https://github.com/Suma-Udd/notefall/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Suma-Udd/notefall/total?color=30d158&style=flat-square"></a>
-  <img alt="Windows, Mac and Linux" src="https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20Mac%20%C2%B7%20Linux-8e8e93?style=flat-square">
-</p>
-
-<p align="center">
-  <a href="https://github.com/Suma-Udd/notefall/releases/latest"><img src="docs/media/buttons/download-windows.svg" height="56" alt="Download for Windows"></a>
-  <a href="https://github.com/Suma-Udd/notefall/releases/latest"><img src="docs/media/buttons/download-mac.svg" height="56" alt="Download for Mac"></a>
-  <a href="https://github.com/Suma-Udd/notefall/releases/latest"><img src="docs/media/buttons/download-linux.svg" height="56" alt="Download for Linux"></a>
-</p>
-
-<p align="center">
-  <sub>Free, no account, no watermark. Everything runs on your own computer.</sub>
-</p>
-
-<p align="center">
-  Klavuro was called <b>NoteFall</b> until version 7.1. It's the same app, and the one you have updates like always.
-</p>
+<p align="center">Free. No account, no watermark. Your songs never leave your computer.</p>
 
 <br>
 
-## See it
-
-<table>
-  <tr>
-    <td align="center">
-      <img src="docs/media/demo.webp" width="580" alt="Bach's Prelude in C as glowing falling notes"><br>
-      <sub><b>Midnight</b> look. Watch with sound: <a href="docs/media/demo-landscape.mp4">YouTube shape</a> · <a href="docs/media/demo.mp4">phone shape</a></sub>
-    </td>
-    <td align="center">
-      <img src="docs/media/demo-paper.webp" width="183" alt="The Paper look: hand drawn notes, labelled keys, chord names and animated hands"><br>
-      <sub><b>Paper</b> look. <a href="docs/media/demo-paper.mp4">With sound</a></sub>
-    </td>
-  </tr>
-</table>
-
-<p align="center"><sub>Bach's Prelude in C, straight out of Klavuro. Nothing edited by hand.</sub></p>
+<h2 align="center">Drop a song in, press one button</h2>
 
 <p align="center">
-  <img src="docs/media/looks.jpg" width="760" alt="The Watercolour, Journal, Riso print and Moonlit looks"><br>
-  <sub>The newer hand made looks: <b>Watercolour</b>, <b>Journal</b>, <b>Riso print</b> and <b>Moonlit</b>.</sub>
+  <picture><source type="image/avif" srcset="docs/media/app.avif"><img src="docs/media/app.webp" width="100%" alt="The Klavuro app: a recording is dropped in, Klavuro listens to it, a look gets picked, and the video is made"></picture>
 </p>
 
-## What it does
+<p align="center">Klavuro writes down every note it hears and works out which hand played it.<br>Your real recording stays under the video, and you can save the notes as MIDI too.</p>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🎧 Recording in, notes out</h3>
-      An mp3, a phone recording or a video of someone playing. Klavuro listens with a piano only model, writes down the notes and the pedal, and keeps the real sound. You can save what it heard as a MIDI too.
-    </td>
-    <td width="50%" valign="top">
-      <h3>🎹 A video of every note</h3>
-      From a recording or a MIDI file. Every note lands on the exact key, left hand in one colour, right hand in another.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>📱 Ready to post</h3>
-      Phone (TikTok, Reels, Shorts), YouTube or square, in smooth 60 fps.
-    </td>
-    <td valign="top">
-      <h3>✋ Hands that play</h3>
-      Two animated hands glide over the keys and press each note on the beat. Every look has them.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <h3>🎨 Ten looks</h3>
-      Five hand made pages (<b>Paper</b>, <b>Watercolour</b>, <b>Journal</b>, <b>Riso print</b> and <b>Moonlit</b>) with every key and note named and the chord on screen, or glowing notes on a dark stage in five colour sets. Pick one from the little pictures in the app.
-    </td>
-    <td valign="top">
-      <h3>🔄 Updates itself</h3>
-      Click <b>Check for updates</b> in the app. On Windows and Mac it downloads, installs and reopens in one go.
-    </td>
-  </tr>
-</table>
+<br>
 
-## The app
+<h2 align="center">Put your own pictures behind it</h2>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/app-dark.png">
-    <img src="docs/media/app-light.png" width="820" alt="The Klavuro app on Windows">
-  </picture>
+  <img src="docs/media/pictures.webp" width="100%" alt="Three moments of one video, with a mountain, a painted wave and a city at night behind the falling notes">
 </p>
 
-<p align="center"><sub>The app on Windows, in dark and light. It's the same on a Mac. Linux still has the older window with the same looks, its new one comes later.</sub></p>
+<p align="center">As many as you like, each one right where you want it in the song.</p>
 
-## Get it
+<br>
 
-<table>
-  <tr>
-    <th width="33%">🪟 Windows</th>
-    <th width="33%">🍎 Mac</th>
-    <th width="33%">🐧 Linux</th>
-  </tr>
-  <tr>
-    <td valign="top">
-      1. Download the <b>Setup.exe</b><br>
-      2. Open it and click <b>Install</b><br>
-      3. Find Klavuro in the Start menu<br>
-      <br>
-      No admin password needed.
-    </td>
-    <td valign="top">
-      1. Download the <b>mac-arm64.dmg</b><br>
-      2. Open it and drag Klavuro onto <b>Applications</b><br>
-      3. The first time, macOS says it doesn't know the app. That's normal, <a href="#good-to-know">here's what to press</a><br>
-      <br>
-      Needs macOS 13.4 or newer. Older Intel Mac? Take the <b>mac-x64.dmg</b> instead. Not sure? Apple menu → <b>About This Mac</b>.
-    </td>
-    <td valign="top">
-      1. Download the <b>linux-x64.tar.gz</b><br>
-      2. Unpack it and open <b>Klavuro</b> inside the folder<br>
-      <br>
-      Or use the one line installer below.
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  All the files are on the <b><a href="https://github.com/Suma-Udd/notefall/releases/latest">download page</a></b>, under <b>Assets</b>.
-</p>
-
-### Good to know
+<h2 align="center">Good to know</h2>
 
 <details>
-<summary><b>My computer says the app might be unsafe</b></summary>
+<summary><b>My computer warns me when I open it</b></summary>
 <br>
 
-That's because the app isn't signed by a big company (signing costs money every year). The files on the download page come straight from me, so only get Klavuro from there.
+That's normal. Klavuro isn't signed yet, because signing costs money every year. You only do this once:
 
 - **Windows:** click **More info**, then **Run anyway**.
-- **Mac:** open Klavuro once and press **Done** (not Move to Trash). Then go to **System Settings → Privacy & Security**, scroll down, click **Open Anyway** and confirm.
+- **Mac:** open Klavuro and press **Done** (not Move to Trash). Then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 
-You only do this once.
-
-</details>
-
-<details>
-<summary><b>How do updates work?</b></summary>
-<br>
-
-Klavuro checks for a new version when it opens, and you can check any time with **Check for updates** (in the top left corner on Windows and Mac, under **Create Video** on Linux). On Windows and Mac one click downloads the new version, installs it and reopens the app. On Linux it opens the download page.
-
-Is your Klavuro on the Mac older than 7.7? Then download the new one once and drag it onto Applications, over the old one. From there on it updates itself.
-
-On 0.3.0 or older, download the new version by hand once. After that it's automatic.
+Only get Klavuro from [klavuro.online](https://klavuro.online) or from the [releases here](https://github.com/Suma-Udd/klavuro/releases/latest).
 
 </details>
 
 <details>
-<summary><b>Prefer a one line installer?</b></summary>
+<summary><b>Which file do I need?</b></summary>
 <br>
 
-It downloads the newest version, adds Klavuro to your apps, needs no admin password, and you can run it again any time to update.
+- **Windows:** the one ending in `windows-x64-Setup.exe`
+- **Mac with an Apple chip** (most since late 2020)**:** `mac-arm64.dmg`
+- **Mac with an Intel chip:** `mac-x64.dmg`
+- **Linux:** `linux-x64.tar.gz`
 
-**Windows:** open **PowerShell**, paste this and press Enter:
+They're all on the [release page](https://github.com/Suma-Udd/klavuro/releases/latest), under **Assets**. The Mac app needs macOS 13.4 or newer. Linux still has the older window with the same ten looks, and no pictures behind the notes yet.
+
+</details>
+
+<details>
+<summary><b>How do I update it?</b></summary>
+<br>
+
+On Windows and Mac, press the round arrow in the top left corner. Klavuro gets the new version and opens again by itself. On Linux, **Check for updates** opens the download page.
+
+Is your Klavuro on the Mac older than 7.7? Then download the new one once and drag it onto Applications, over the old one.
+
+</details>
+
+<details>
+<summary><b>Can I install it from a terminal?</b></summary>
+<br>
+
+Yes, and running it again updates it.
+
+**Windows**, in PowerShell:
 
 ```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/Suma-Udd/notefall/main/scripts/install.ps1 | iex"
+powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/Suma-Udd/klavuro/main/scripts/install.ps1 | iex"
 ```
 
-**Mac or Linux:** open **Terminal**, paste this and press Enter:
+**Mac or Linux**, in Terminal:
 
 ```sh
-curl -LsSf https://raw.githubusercontent.com/Suma-Udd/notefall/main/scripts/install.sh | sh
+curl -LsSf https://raw.githubusercontent.com/Suma-Udd/klavuro/main/scripts/install.sh | sh
 ```
 
 </details>
 
-## Make a video
+<details>
+<summary><b>Wasn't this called NoteFall?</b></summary>
+<br>
 
-<table>
-  <tr>
-    <td width="25%" valign="top">
-      <h3>🎵 Pick a song</h3>
-      Drop in a MIDI or a recording, or click to choose one. To try it, use <a href="examples/prelude_in_c.mid">prelude_in_c.mid</a>.
-    </td>
-    <td width="25%" valign="top">
-      <h3>🎨 Make it yours</h3>
-      Pick a format and a look. The preview plays along as you change things.
-    </td>
-    <td width="25%" valign="top">
-      <h3>🎬 Create Video</h3>
-      Let it render. On Windows and Mac the video lands next to your song, on Linux you pick the place.
-    </td>
-    <td width="25%" valign="top">
-      <h3>▶️ Play it</h3>
-      Click <b>Play</b> to watch it, then post it wherever you like.
-    </td>
-  </tr>
-</table>
+Yes, until version 7.1. It's the same app, and the one you have updates like always.
 
-> [!TIP]
-> A MIDI file is exact, a recording is a very good guess. For the cleanest result from a recording, use one with just the piano in a quiet room. After listening you can save the notes as a MIDI file too.
-
-## Learn more
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      📖 <b><a href="docs/guide.md">Guide</a></b><br>
-      Where to find MIDI files, using recordings, the sustain pedal, common questions.
-    </td>
-    <td width="50%" valign="top">
-      ⌨️ <b><a href="docs/command-line.md">Command line</a></b><br>
-      Every option, for making videos from a terminal.
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      🗒️ <b><a href="https://github.com/Suma-Udd/notefall/releases">Changelog</a></b><br>
-      What changed in each version.
-    </td>
-    <td valign="top">
-      💬 <b><a href="https://github.com/Suma-Udd/notefall/issues/new/choose">Report a bug or share an idea</a></b><br>
-      There's a short form for each.
-    </td>
-  </tr>
-</table>
-
-## Credits
-
-Klavuro stands on the shoulders of some great free projects:
-
-| what | who and license |
-| --- | --- |
-| Listening to recordings, Windows and Mac | [Transkun](https://github.com/Yujia-Yan/Transkun) by Yujia Yan and Zhiyao Duan, MIT ([notice](docs/licenses/transkun.md)) |
-| Listening to recordings, Linux | ByteDance's [piano transcription](https://github.com/bytedance/piano_transcription) model by Kong et al., MIT ([notice](docs/licenses/piano-transcription.md)) |
-| Backup listener, Linux | [Basic Pitch](https://github.com/spotify/basic-pitch) by Spotify, Apache 2.0 |
-| Fonts | [Inter](https://rsms.me/inter/), [Kalam](https://fonts.google.com/specimen/Kalam), [Caveat](https://fonts.google.com/specimen/Caveat), [DM Serif Display](https://fonts.google.com/specimen/DM+Serif+Display), [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand), [Nunito](https://fonts.google.com/specimen/Nunito) and [Fredoka](https://fonts.google.com/specimen/Fredoka), all OFL |
-| Reading MIDI | [pretty_midi](https://github.com/craffel/pretty-midi) |
-| Making the video | [FFmpeg](https://ffmpeg.org) |
-| The Windows and Mac app | [Tauri](https://tauri.app), [tiny-skia](https://github.com/linebender/tiny-skia) and [ONNX Runtime](https://onnxruntime.ai) |
-
-<sub>The full licenses of the models and fonts are in [`docs/licenses`](docs/licenses). The app has all the others in its Credits.txt from the next version on.</sub>
+</details>
 
 <br>
 
 <p align="center">
-  <img src="docs/media/logo.png" width="48" alt=""><br>
-  Klavuro is free. <a href="LICENSE">What you can do with it</a>.<br>
-  If it helped you, a ⭐ helps other people find it.
+  <a href="https://klavuro.online">Website</a> &nbsp;·&nbsp;
+  <a href="docs/guide.md">Guide</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Suma-Udd/klavuro/releases">What's new</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Suma-Udd/klavuro/issues/new/choose">Report a bug</a> &nbsp;·&nbsp;
+  <a href="https://www.tiktok.com/@klavuro">TikTok</a> &nbsp;·&nbsp;
+  <a href="https://www.instagram.com/klavuro/">Instagram</a>
+</p>
+
+<p align="center">
+  <a href="docs/credits.md">Credits</a> &nbsp;·&nbsp;
+  <a href="LICENSE">What you can do with it</a> &nbsp;·&nbsp;
+  <a href="https://ko-fi.com/sumayer">Support Klavuro</a>
 </p>

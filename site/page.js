@@ -272,7 +272,7 @@ for (const d of asks) d.firstElementChild.addEventListener('click', e => {
 });
 
 /* straight to the file when GitHub answers, otherwise the links open the release page */
-fetch('https://api.github.com/repos/Suma-Udd/notefall/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(rel => {
+fetch('https://api.github.com/repos/Suma-Udd/klavuro/releases/latest').then(r => r.ok ? r.json() : Promise.reject()).then(rel => {
   for (const a of document.querySelectorAll('[data-file]')) {
     const f = rel.assets.find(x => x.name.endsWith(a.dataset.file));
     if (f) a.href = f.browser_download_url;
