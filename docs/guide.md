@@ -5,6 +5,8 @@
 - [Where do I get a MIDI file?](#where-do-i-get-a-midi-file)
 - [Using a recording instead](#using-a-recording-instead)
 - [The sustain pedal](#the-sustain-pedal)
+- [Your own pictures](#your-own-pictures)
+- [Your videos](#your-videos)
 - [The settings in the app](#the-settings-in-the-app)
 - [Questions](#questions)
 
@@ -24,8 +26,8 @@ Pick an audio or video file (mp3, wav, m4a, mp4, mov and more) and Klavuro figur
 
 It listens with a model made only for piano, which also hears the sustain pedal and how hard each key was hit. The app downloads it once, the first time you use a recording, so you need internet for that.
 
-- **Windows** uses Transkun (58 MB). In our tests it got about 99% of note starts right on clean recordings, and 93% on phone recordings in an echoey room.
-- **Mac and Linux** use ByteDance's piano transcription (about 150 MB), which gets around 96% right on clean recordings. Without internet they fall back to Basic Pitch, a smaller listener that's a lot less accurate on piano.
+- **Windows and Mac** use Transkun (58 MB). In our tests it got about 99% of note starts right on clean recordings, and 93% on phone recordings in an echoey room.
+- **Linux** uses ByteDance's piano transcription (about 150 MB), which gets around 96% right on clean recordings. Without internet it falls back to Basic Pitch, a smaller listener that's a lot less accurate on piano.
 
 Be realistic about this part though. **A MIDI file is exact, a recording is a very good guess.** Phone recordings, TikTok or YouTube rips, a lot of room echo, singing or other instruments in the background all make it miss some quiet notes and invent a few that weren't there. For the best result, record just the piano in a quiet room, or use MIDI if your piano can make one.
 
@@ -43,6 +45,18 @@ With a recording, the piano model hears the pedal too, so this works there as we
 
 One honest limit: with the pedal down nobody can hear the exact moment a finger left the key, because the note keeps ringing. So the lengths of pedalled notes are a good guess. Before listening Klavuro also corrects a piano that's out of tune. When it's done, **Save as MIDI** keeps what it heard as a MIDI file.
 
+## Your own pictures
+
+On Windows and Mac you can put pictures behind the falling notes. Pick one of the five dark looks (Midnight, Sunset, Ocean, Neon or Gold), press **Pictures**, and add as many as you like.
+
+- Drag a picture along the strip to move it in the song, or pull its edges to make it longer or shorter.
+- Drag the video itself to choose which part of the picture shows.
+- Pictures melt softly into each other, and bright ones get a bit darker, so the notes stay easy to see.
+
+## Your videos
+
+On Windows and Mac, Klavuro remembers every video you make. Press **Your videos** on the start screen to play one again, or **Edit** to open its song with everything how you left it. The list stays on your computer, and taking a video off it never deletes the video itself.
+
 ## The settings in the app
 
 | setting | what it does |
@@ -50,7 +64,7 @@ One honest limit: with the pedal down nobody can hear the exact moment a finger 
 | Format | Phone is 1080 × 1920 for TikTok, Reels and Shorts. YouTube is 1920 × 1080. Square is 1080 × 1080. |
 | Look | Five glowing colour themes and five hand made pages with every note and key named and the chord that's playing. |
 | Title | Text in the top corner. Leave it empty for none. |
-| Sound | **Piano** makes a piano sound from your MIDI. **Recording** uses your own audio or video file. **None** makes a silent video. |
+| Sound | **Piano** plays the notes on a piano, a real Steinway on Windows and Mac. **Recording** uses your own audio or video file. **None** makes a silent video. |
 | Smooth motion | 60 frames a second. Turn it off for 30, which renders twice as fast. |
 | Notes ring with the pedal | See [the sustain pedal](#the-sustain-pedal). |
 | Sparks | The little sparks where notes hit the keys (pencil marks in the Paper look). |
@@ -66,4 +80,4 @@ One honest limit: with the pedal down nobody can hear the exact moment a finger 
 
 **Do I need to install ffmpeg?** No, Klavuro brings its own. If you already have one installed it uses yours.
 
-**Something broke.** Please [open an issue](https://github.com/Suma-Udd/notefall/issues) with the message you got. If it's about a MIDI file, attaching the file helps a lot.
+**Something broke.** Please [open an issue](https://github.com/Suma-Udd/klavuro/issues) with the message you got. If it's about a MIDI file, attaching the file helps a lot.

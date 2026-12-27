@@ -8,7 +8,7 @@ The [one line installer](../README.md#good-to-know) for Mac and Linux sets up th
 
 - **Mac:** `/Applications/Klavuro.app/Contents/MacOS/Klavuro`
 - **Linux:** the `Klavuro` file in the folder you unpacked
-- **Windows:** `%LOCALAPPDATA%\Programs\Klavuro\Klavuro.exe` (still in `Programs\NoteFall` if you had the app before it was renamed). It works quietly, without printing its progress. `--soundfont`, `--engine`, `--onset-threshold` and `--min-note-ms` are only for Mac and Linux.
+- **Windows:** `%LOCALAPPDATA%\Programs\Klavuro\Klavuro.exe` (still in `Programs\NoteFall` if you had the app before it was renamed). It works quietly, without printing its progress. `--soundfont`, `--engine`, `--workers`, `--onset-threshold` and `--min-note-ms` are only for Linux.
 
 ```bash
 # a MIDI straight to a video next to it (song-klavuro.mp4), with piano sound

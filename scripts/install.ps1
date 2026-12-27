@@ -1,6 +1,6 @@
 # Klavuro installer for Windows.
 #
-#   powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/Suma-Udd/notefall/main/scripts/install.ps1 | iex"
+#   powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/Suma-Udd/klavuro/main/scripts/install.ps1 | iex"
 #
 # Downloads the newest Setup.exe from the releases page and runs it. No admin
 # rights needed. Run it again to update.
@@ -11,7 +11,7 @@ $ProgressPreference = "SilentlyContinue"   # the progress bar makes downloads ma
 function Say($msg) { Write-Host "==> $msg" -ForegroundColor Green }
 
 Say "Looking for the newest Klavuro"
-$Release = Invoke-RestMethod "https://api.github.com/repos/Suma-Udd/notefall/releases/latest"
+$Release = Invoke-RestMethod "https://api.github.com/repos/Suma-Udd/klavuro/releases/latest"
 $Asset = $Release.assets | Where-Object name -like "*-Setup.exe" | Select-Object -First 1
 if (-not $Asset) { throw "couldn't find the installer in $($Release.tag_name)" }
 
