@@ -1,23 +1,50 @@
 name: site
 
-# Puts the site folder online at https://klavuro.online/
+# Opens the site like a visitor on six screen sizes. Only if everything works, it goes online at https://klavuro.online/
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/site.yml"]
+    paths: ["site/**", "scripts/check-site.js", ".github/workflows/site.yml"]
+  pull_request:
+    paths: ["site/**", "scripts/check-site.js", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: site-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: npm install --no-save --no-audit --no-fund playwright-core@1.63.0
+      - name: Get the version from before, to list what looks different
+        run: mkdir before && git archive HEAD^ site | tar x -C before
+      - name: Open the site on six screen sizes
+        env:
+          CHROME_CHANNEL: chrome
+        # A second try, so a slow machine doesn't count as a broken page
+        run: node scripts/check-site.js site before/site || node scripts/check-site.js site before/site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots
+
   publish:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
