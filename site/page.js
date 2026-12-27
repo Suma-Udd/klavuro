@@ -244,12 +244,52 @@ if (SUPPORT) {
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-file]');
     /* only for the file itself, the release page is somewhere else */
-    if (!a || asked || !a.href.includes('/releases/download/')) return;
+    if (!a || asked || a.dataset.file.startsWith('windows') || !a.href.includes('/releases/download/')) return;
     asked = true;
     setTimeout(() => { thanks.hidden = false; thanks.offsetWidth; thanks.classList.add('on'); }, 900);
   });
   thanks.addEventListener('click', e => { if (e.target.closest('a,button')) away(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && asked) away(); });
+}
+
+/* ---- Windows: what to click when it doesn't know the app, shown as soon as the download starts ---- */
+{
+  const box = $('#first'), scene = box.querySelector('.scene'), steps = [...box.querySelectorAll('li')];
+  const STAY = [1500, 700, 1500, 700, 1700, 700, 2200]; // how long each moment lasts
+  const STEP = [0, 0, 1, 1, 2, 2, 2];
+  let timer = 0;
+  const spots = ['.file img', '.file img', 'u', 'u', '.run', '.run', '.run'].map(s => scene.querySelector(s));
+  const at = k => {
+    scene.dataset.at = k;
+    let el = spots[k], x = el.offsetWidth * .6, y = el.offsetHeight * .55;
+    for (; el && el !== scene; el = el.offsetParent) { x += el.offsetLeft + el.clientLeft; y += el.offsetTop + el.clientTop; }
+    scene.style.setProperty('--x', x + 'px');
+    scene.style.setProperty('--y', y + 'px');
+    steps.forEach((li, i) => li.classList.toggle('now', i === STEP[k]));
+    timer = setTimeout(() => at((k + 1) % STAY.length), STAY[k]);
+  };
+  const open = (name, loading) => {
+    if (box.open) return;
+    if (name) $('#first-file').textContent = $('#first-app').textContent = name;
+    $('#first-lead').textContent = loading ? 'Your download has started' : 'The first time you open it';
+    box.classList.remove('bye');
+    box.showModal();
+    box.scrollTop = 0;
+    if (calm) { scene.dataset.at = 4; steps.forEach(li => li.classList.add('now')); } else at(0);
+  };
+  const shut = () => {
+    if (!box.open || box.classList.contains('bye')) return;
+    clearTimeout(timer);
+    box.classList.add('bye');
+    setTimeout(() => box.close(), calm ? 0 : 260);
+  };
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-first]')) return open();
+    const a = e.target.closest('[data-file^=windows]');
+    if (a && a.href.includes('/releases/download/')) setTimeout(open, 500, a.href.split('/').pop(), true);
+  });
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('[data-shut]')) shut(); });
+  box.addEventListener('cancel', e => { e.preventDefault(); shut(); });
 }
 
 /* ---- questions: one open at a time, and they slide ---- */

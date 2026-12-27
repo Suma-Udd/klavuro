@@ -123,6 +123,7 @@
         <h3>Windows</h3>
         <p>Open the file, click Install, done. No admin password needed.</p>
         <a class="btn main" data-file="windows-x64-Setup.exe" href="https://github.com/Suma-Udd/notefall/releases/latest">Download for Windows</a>
+        <button type="button" class="hint" data-first>Windows warns you? Here's what to click</button>
       </article>
       <article>
         <h3>Mac</h3>
@@ -155,6 +156,37 @@
   <p><a href="https://www.tiktok.com/@klavuro">TikTok</a><a href="https://www.instagram.com/klavuro/">Instagram</a><a href="https://github.com/Suma-Udd/notefall/issues/new/choose">Report a bug</a><a href="https://github.com/Suma-Udd/notefall/releases">All versions</a></p>
   <details><summary>Credits</summary><p>Klavuro listens with <a href="https://github.com/Yujia-Yan/Transkun">Transkun</a> by Yujia Yan and Zhiyao Duan (MIT) on Windows, and with ByteDance's <a href="https://github.com/bytedance/piano_transcription">piano transcription</a> (MIT) and Spotify's <a href="https://github.com/spotify/basic-pitch">Basic Pitch</a> (Apache 2.0) on Mac and Linux. Videos are written with <a href="https://ffmpeg.org">FFmpeg</a>. The fonts here are Inter, DM Serif Display, Kalam, Patrick Hand and Fredoka, all under the <a href="fonts/OFL.txt">Open Font License</a>.</p></details>
 </footer>
+
+<dialog class="first" id="first" aria-labelledby="first-title">
+  <div class="tell">
+    <p class="fine" id="first-lead">Your download has started</p>
+    <h2 id="first-title">Windows will ask you first</h2>
+    <p>The first time you open the file, a blue window can say <b>Windows protected your PC</b>. Windows does that because it doesn't know who made Klavuro. The app isn't signed yet, and signing costs money every year. It doesn't mean Windows found something bad.</p>
+    <ol>
+      <li><b>Open the file.</b> It's in your downloads.</li>
+      <li><b>Click More info.</b> It's the small line under the text.</li>
+      <li><b>Click Run anyway.</b> The installer opens, and that's it.</li>
+    </ol>
+  </div>
+  <div class="scene" aria-hidden="true" data-at="0">
+    <div class="file"><img src="img/icon.svg" width="56" height="56" alt=""><span id="first-file">Klavuro-Setup.exe</span></div>
+    <div class="blue">
+      <strong>Windows protected your PC</strong>
+      <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+      <u>More info</u>
+      <dl><dt>App:</dt><dd id="first-app">Klavuro-Setup.exe</dd><dt>Publisher:</dt><dd>Unknown publisher</dd></dl>
+      <div><i class="run">Run anyway</i><i>Don't run</i></div>
+    </div>
+    <div class="open"><img src="img/icon.svg" width="72" height="72" alt=""><span>The installer opens</span></div>
+    <svg class="hand" viewBox="0 0 26 34"><path d="M2 2v24l6-5 4 10 4.5-2-4-9.5h8z"/></svg>
+  </div>
+  <footer>
+    <p class="fine">Does your browser ask too? Choose <b>Keep</b>. Only trust the file if it came from klavuro.online.</p>
+    <a class="btn" data-give hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5S4.5 15 4.5 9.4A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7.5 1.8C19.5 15 12 19.5 12 19.5z"/></svg>Support Klavuro</a>
+    <button type="button" class="btn main" data-shut autofocus>Got it</button>
+  </footer>
+  <button type="button" class="shut" data-shut aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+</dialog>
 
 <aside class="thanks" id="thanks" role="status" hidden>
   <p><b>Your download has started.</b> Klavuro is free. If you like it, you can help keep it going.</p>

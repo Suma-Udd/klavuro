@@ -143,6 +143,50 @@ ol button{padding:18px 0 8px}
 .os h3{width:100%;margin:0;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.025em}
 .os p{width:100%;min-height:4.8em;margin-bottom:8px;font-size:16px;color:var(--ink2)}
 
+/* what to click when Windows doesn't know the app */
+.hint{width:100%;padding:6px 0;border:0;background:none;color:var(--ink2);font:inherit;font-size:15px;text-align:left;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;cursor:pointer}
+.first{width:min(940px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:26px;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent),0 50px 100px -30px rgba(0,0,0,.7);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+.first[open]{display:grid;animation:drop .75s cubic-bezier(.3,1.15,.5,1)}
+.first::backdrop{background:rgba(5,6,14,.66);animation:show .3s}
+.first.bye{transform:translateY(24px);opacity:0;transition:transform .26s,opacity .24s}.first.bye::backdrop{opacity:0;transition:opacity .26s}
+@keyframes drop{from{transform:translateY(-100vh)}}
+@keyframes show{from{opacity:0}}
+.tell{padding:36px 0 26px 36px}
+.tell h2{margin:6px 0 14px;font-size:clamp(30px,3.6vw,42px)}
+.tell>p:not(.fine){font-size:16px;color:var(--ink2)}.first p b{color:var(--ink);font-weight:600}
+.first ol{display:grid;grid-template-columns:none;gap:2px;margin:18px 0 0;counter-reset:n}
+.first li{position:relative;padding:9px 0 9px 42px;color:var(--ink2);font-size:15px;line-height:1.45;counter-increment:n}
+.first li b{font-size:16px;color:inherit}
+.first li::before{content:counter(n);position:absolute;left:0;top:11px;width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--ink) 12%,transparent);transition:background .3s,color .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.first li.now::before{background:var(--r);color:var(--bg);transform:scale(1.1)}
+.first footer{grid-column:1/-1;position:sticky;bottom:0;z-index:1;display:flex;align-items:center;gap:10px;padding:16px 36px 20px;background:var(--bg);border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.first footer p{flex:1;max-width:none}
+.first .give svg,.first footer svg{color:var(--r);fill:none}
+.shut{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--ink2);display:grid;place-items:center;cursor:pointer}
+.shut svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+/* a small film of it: the file, the blue window, the two clicks */
+.scene{--x:50%;--y:56%;position:relative;align-self:center;height:330px;margin:44px 36px 26px 0;border-radius:18px;overflow:hidden;background:var(--low);font:400 13px/1.45 "Segoe UI",Inter,sans-serif;letter-spacing:0}
+.scene>*{position:absolute;transition:opacity .3s,transform .5s cubic-bezier(.3,1.2,.5,1)}
+.file,.open{inset:0;display:grid;place-content:center;justify-items:center;gap:12px;font-size:14px;color:var(--ink)}
+.file span{padding:0 12px;text-align:center;overflow-wrap:anywhere}
+.open{opacity:0;transform:scale(.8);font-size:16px}
+.blue{inset:22px 18px;padding:20px;background:#0b63b8;color:#fff;opacity:0;transform:translateY(-120%);box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
+.blue strong{display:block;font-size:20px;font-weight:400;line-height:1.25;margin-bottom:10px}
+.blue u{display:inline-block;margin-top:10px;text-underline-offset:2px}
+.blue dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:12px 0 0;opacity:0;transition:opacity .3s}
+.blue dt,.blue dd{font:inherit;letter-spacing:0;color:inherit}.blue dd{overflow-wrap:anywhere}
+.blue div{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
+.blue i{padding:6px 14px;border:1px solid #fff;font-style:normal;transition:background .15s,color .15s,opacity .3s}
+.blue .run{opacity:0}
+.hand{left:0;top:0;width:24px;height:32px;fill:#fff;stroke:#111;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));left:var(--x);top:var(--y);transition:left .8s var(--ease),top .8s var(--ease),transform .15s,opacity .3s}
+.scene:is([data-at="1"],[data-at="3"],[data-at="5"]) .hand{transform:scale(.82)}
+.scene:is([data-at="2"],[data-at="3"],[data-at="4"],[data-at="5"]) .blue{opacity:1;transform:none}
+.scene:is([data-at="2"],[data-at="3"],[data-at="4"],[data-at="5"],[data-at="6"]) .file{opacity:0;transform:scale(.9)}
+.scene:is([data-at="4"],[data-at="5"]) .blue u{display:none}
+.scene:is([data-at="4"],[data-at="5"]) .blue :is(dl,.run){opacity:1}
+.scene[data-at="5"] .run{background:#fff;color:#0b63b8}
+.scene[data-at="6"] .open{opacity:1;transform:none}.scene[data-at="6"] .hand{opacity:0}
+
 /* questions */
 .ask{padding-top:0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(30px,6vw,90px)}
 .ask details{border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
@@ -220,6 +264,13 @@ video::-webkit-media-controls-start-playback-button{display:none!important}
   ol{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:24px}
   ol button{padding:16px 0 12px}
 }
+@media(max-width:760px){
+  .first{grid-template-columns:minmax(0,1fr)}
+  .tell{padding:26px 22px 0}.tell h2{padding-right:26px}
+  .scene{order:1;height:350px;margin:18px 22px}.blue{inset:14px;padding:16px}.blue strong{font-size:18px}
+  .first footer{order:2;flex-wrap:wrap;padding:16px 22px 22px;position:static}
+  .first footer p{flex:1 0 100%}.first footer .btn{flex:1 1 auto;padding:0 14px}
+}
 @media(max-width:640px){
   .only-wide{display:none}
   nav{gap:14px}
@@ -239,5 +290,5 @@ video::-webkit-media-controls-start-playback-button{display:none!important}
   nav{padding-block:4px}.say{padding-top:2px}h1{font-size:min(5vw,56px)}
   .say>p:not(.fine){margin-top:10px;max-width:none;font-size:16px}.acts{margin:14px 0 8px}.btn{min-height:44px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.first,.first::backdrop{animation:none!important}.hand{display:none}*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:350px){nav .give svg{display:none}nav .give{padding:0 12px}nav .brand{gap:8px}}
