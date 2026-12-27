@@ -53,25 +53,25 @@ else
     mkdir -p "$DATA/applications" "$DATA/icons"
     mv "$TMP/Klavuro" "$APP"
     rm -rf "$DATA/notefall-app"
-    rm -f "$BIN/notefall" "$DATA/icons/notefall.png" "$DATA/applications/notefall.desktop"
-    # the system's own ffmpeg can clash with the libraries Klavuro brings, so use the one inside
-    cat > "$BIN/klavuro" <<SH
-#!/bin/sh
-for f in "$APP"/_internal/imageio_ffmpeg/binaries/ffmpeg-linux*; do export NOTEFALL_FFMPEG="\$f"; done
-exec "$APP/Klavuro" "\$@"
-SH
-    chmod +x "$BIN/klavuro"
-    curl -fsSL -o "$DATA/icons/klavuro.png" https://raw.githubusercontent.com/Suma-Udd/klavuro/main/docs/media/logo.png || true
+    rm -f "$BIN/notefall" "$DATA/icons/notefall.png" "$DATA/applications/notefall.desktop" "$BIN/klavuro"
+    ln -s "$APP/Klavuro" "$BIN/klavuro"
+    cp "$APP/klavuro.png" "$DATA/icons/klavuro.png"
     cat > "$DATA/applications/klavuro.desktop" <<DT
 [Desktop Entry]
 Type=Application
 Name=Klavuro
 Comment=Turn piano music into a falling notes video
-Exec="$BIN/klavuro"
+Exec="$APP/Klavuro" --open %f
 Icon=$DATA/icons/klavuro.png
+StartupWMClass=Klavuro
+MimeType=audio/midi;audio/x-midi;audio/mpeg;audio/mp4;audio/x-wav;audio/flac;audio/ogg;video/mp4;video/quicktime;
 Categories=AudioVideo;Music;
 Terminal=false
 DT
+    # so "Open With" finds it right away
+    if command -v update-desktop-database >/dev/null 2>&1; then update-desktop-database -q "$DATA/applications" || true; fi
+    # it says itself what's missing on this computer, if anything is
+    "$APP/Klavuro" --version >/dev/null || stop "Klavuro is installed, it only needs that one thing first."
 fi
 
 say "Done! Open Klavuro from your apps."

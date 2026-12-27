@@ -65,7 +65,7 @@ Only get Klavuro from [klavuro.online](https://klavuro.online) or from the [rele
 - **Mac with an Intel chip:** `mac-x64.dmg`
 - **Linux:** `linux-x64.tar.gz`
 
-They're all on the [release page](https://github.com/Suma-Udd/klavuro/releases/latest), under **Assets**. The Mac app needs macOS 13.4 or newer. Linux still has the older window with the same ten looks, and no pictures behind the notes yet.
+They're all on the [release page](https://github.com/Suma-Udd/klavuro/releases/latest), under **Assets**. The Mac app needs macOS 13.4 or newer. The Linux app needs Ubuntu 22.04, Debian 12, Fedora 37 or anything newer. Unpack it and open **Klavuro** in the folder, or use the [line for the terminal](#good-to-know) below, which also puts it into your apps.
 
 </details>
 
@@ -73,9 +73,9 @@ They're all on the [release page](https://github.com/Suma-Udd/klavuro/releases/l
 <summary><b>How do I update it?</b></summary>
 <br>
 
-On Windows and Mac, press the round arrow in the top left corner. Klavuro gets the new version and opens again by itself. On Linux, **Check for updates** opens the download page.
+Press the round arrow in the top left corner. Klavuro gets the new version and opens again by itself.
 
-Is your Klavuro on the Mac older than 7.7? Then download the new one once and drag it onto Applications, over the old one.
+Is your Klavuro on the Mac older than 7.7? Then download the new one once and drag it onto Applications, over the old one. On Linux it's the same before 7.8: run the line for the terminal below once more, or download the new one.
 
 </details>
 

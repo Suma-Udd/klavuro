@@ -8,7 +8,7 @@ The [one line installer](../README.md#good-to-know) for Mac and Linux sets up th
 
 - **Mac:** `/Applications/Klavuro.app/Contents/MacOS/Klavuro`
 - **Linux:** the `Klavuro` file in the folder you unpacked
-- **Windows:** `%LOCALAPPDATA%\Programs\Klavuro\Klavuro.exe` (still in `Programs\NoteFall` if you had the app before it was renamed). It works quietly, without printing its progress. `--soundfont`, `--engine`, `--workers`, `--onset-threshold` and `--min-note-ms` are only for Linux.
+- **Windows:** `%LOCALAPPDATA%\Programs\Klavuro\Klavuro.exe` (still in `Programs\NoteFall` if you had the app before it was renamed). It works quietly, without printing its progress.
 
 ```bash
 # a MIDI straight to a video next to it (song-klavuro.mp4), with piano sound
@@ -39,16 +39,12 @@ klavuro song.mid --sustain pedal
 | `--title TEXT` | text in the top left |
 | `--audio FILE` | sound to put under the video |
 | `--silent` | no sound at all |
-| `--soundfont FILE.sf2` | a real sampled piano for the sound (needs [FluidSynth](https://www.fluidsynth.org) installed) |
 | `--sustain keys/pedal` | block length, see [the sustain pedal](guide.md#the-sustain-pedal) |
 | `--split NOTE` | colour by pitch instead of by track, like `--split C4` |
 | `--lookahead SECONDS` | how much of the future you see above the keys |
 | `--lead-in SECONDS` | wait before the first note lands |
 | `--no-sparks`, `--no-bar-lines`, `--no-progress` | turn those bits off |
 | `--no-hands` | hide the animated hands |
-| `--workers N` | how many CPU cores to draw with |
 | `--keep-midi FILE` | save the notes heard in a recording, so you can fix them and render again |
-| `--engine` | how recordings are listened to: `piano` (piano-only model, downloaded once), `basic` (Basic Pitch, small, any instrument) or `auto` (piano, falling back to basic) |
-| `--onset-threshold`, `--min-note-ms` | recording tuning. A higher threshold means fewer made up notes, lower catches soft notes |
 
 Run `klavuro --help` for the full list.
