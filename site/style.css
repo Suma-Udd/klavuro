@@ -151,10 +151,10 @@ ol button{padding:18px 0 8px}
 .first::backdrop{background:none}
 .first.bye{opacity:0}.first.bye .scene{transform:translateY(40px);transition:transform .38s ease-in}
 @keyframes show{from{opacity:0}}
-.say{display:grid;font:var(--face);font-size:clamp(30px,10.4vw,68px);line-height:1.3;white-space:nowrap;letter-spacing:var(--track);text-align:center;overflow:hidden;padding:0 .2em}
-.say span{grid-area:1/1;transform:translateY(110%);visibility:hidden}
-.say .on{transform:none;visibility:visible;transition:transform .7s var(--ease)}
-.say .gone{transform:translateY(-110%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.first .steps{display:grid;font:var(--face);font-size:clamp(30px,10.4vw,68px);line-height:1.3;white-space:nowrap;letter-spacing:var(--track);text-align:center;overflow:hidden;padding:0 .2em}
+.first .steps span{grid-area:1/1;transform:translateY(110%);visibility:hidden}
+.first .steps .on{transform:none;visibility:visible;transition:transform .7s var(--ease)}
+.first .steps .gone{transform:translateY(-110%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
 .scene{position:relative;width:min(460px,100%);height:270px;margin:44px 0 36px}
 .scene>*{position:absolute}
 .scene>img{left:calc(50% - 44px);top:calc(50% - 44px);border-radius:20px;animation:land .9s cubic-bezier(.3,1.15,.5,1) backwards;transition:opacity .25s .3s,transform .6s cubic-bezier(.3,1.4,.5,1) .2s}
@@ -280,5 +280,5 @@ video::-webkit-media-controls-start-playback-button{display:none!important}
   nav{padding-block:4px}.say{padding-top:2px}h1{font-size:min(5vw,56px)}
   .say>p:not(.fine){margin-top:10px;max-width:none;font-size:16px}.acts{margin:14px 0 8px}.btn{min-height:44px}
 }
-@media(prefers-reduced-motion:reduce){.first,.scene>img,.scene::before{animation:none!important}.hand{display:none}.say span{grid-area:auto}.say span:not(.on){display:none}*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.first,.scene>img,.scene::before{animation:none!important}.hand{display:none}.first .steps span{grid-area:auto}.first .steps span:not(.on){display:none}*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:350px){nav .give svg{display:none}nav .give{padding:0 12px}nav .brand{gap:8px}}
