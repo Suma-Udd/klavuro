@@ -6,6 +6,7 @@
 - [Using a recording instead](#using-a-recording-instead)
 - [The sustain pedal](#the-sustain-pedal)
 - [Your own pictures](#your-own-pictures)
+- [Text on your video](#text-on-your-video)
 - [Your videos](#your-videos)
 - [The settings in the app](#the-settings-in-the-app)
 - [Questions](#questions)
@@ -26,8 +27,7 @@ Pick an audio or video file (mp3, wav, m4a, mp4, mov and more) and Klavuro figur
 
 It listens with a model made only for piano, which also hears the sustain pedal and how hard each key was hit. The app downloads it once, the first time you use a recording, so you need internet for that.
 
-- **Windows and Mac** use Transkun (58 MB). In our tests it got about 99% of note starts right on clean recordings, and 93% on phone recordings in an echoey room.
-- **Linux** uses ByteDance's piano transcription (about 150 MB), which gets around 96% right on clean recordings. Without internet it falls back to Basic Pitch, a smaller listener that's a lot less accurate on piano.
+The model is called Transkun (58 MB). In our tests it got about 99% of note starts right on clean recordings, and 93% on phone recordings in an echoey room.
 
 Be realistic about this part though. **A MIDI file is exact, a recording is a very good guess.** Phone recordings, TikTok or YouTube rips, a lot of room echo, singing or other instruments in the background all make it miss some quiet notes and invent a few that weren't there. For the best result, record just the piano in a quiet room, or use MIDI if your piano can make one.
 
@@ -47,15 +47,25 @@ One honest limit: with the pedal down nobody can hear the exact moment a finger 
 
 ## Your own pictures
 
-On Windows and Mac you can put pictures behind the falling notes. Pick one of the five dark looks (Midnight, Sunset, Ocean, Neon or Gold), press **Pictures**, and add as many as you like.
+You can put pictures behind the falling notes. Pick one of the five dark looks (Midnight, Sunset, Ocean, Neon or Gold), press **Edit** and then **Add picture**, and add as many as you like.
+
+The editor is a **beta**. It's still being tested, so something can go wrong. If it does, [tell me](https://github.com/Suma-Udd/klavuro/issues/new/choose).
 
 - Drag a picture along the strip to move it in the song, or pull its edges to make it longer or shorter.
 - Drag the video itself to choose which part of the picture shows.
 - Pictures melt softly into each other, and bright ones get a bit darker, so the notes stay easy to see.
 
+## Text on your video
+
+Press **Edit** and then **Add text**. It starts with the name of your song, and you can write whatever you like. It works with all ten looks.
+
+- Drag the text on the video to move it, and pull its corner to make it bigger or smaller.
+- On the strip you choose when it comes and how long it stays.
+- The button next to the text field switches between three kinds of letters.
+
 ## Your videos
 
-On Windows and Mac, Klavuro remembers every video you make. Press **Your videos** on the start screen to play one again, or **Edit** to open its song with everything how you left it. The list stays on your computer, and taking a video off it never deletes the video itself.
+Klavuro remembers every video you make. Press **Your videos** on the start screen to play one again, or **Edit** to open its song with everything how you left it. The list stays on your computer, and taking a video off it never deletes the video itself.
 
 ## The settings in the app
 
@@ -63,8 +73,9 @@ On Windows and Mac, Klavuro remembers every video you make. Press **Your videos*
 | --- | --- |
 | Format | Phone is 1080 × 1920 for TikTok, Reels and Shorts. YouTube is 1920 × 1080. Square is 1080 × 1080. |
 | Look | Five glowing colour themes and five hand made pages with every note and key named and the chord that's playing. |
+| Start | How long the first note takes to land: **Right away** is 0.3 seconds, **Quick** is 1 and **Calm** is 2.5. Silence at the beginning of a recording gets cut off. It's the button next to **Create Video**. |
 | Title | Text in the top corner. Leave it empty for none. |
-| Sound | **Piano** plays the notes on a piano, a real Steinway on Windows and Mac. **Recording** uses your own audio or video file. **None** makes a silent video. |
+| Sound | **Piano** plays the notes on a piano, a real Steinway. **Recording** uses your own audio or video file. **None** makes a silent video. |
 | Smooth motion | 60 frames a second. Turn it off for 30, which renders twice as fast. |
 | Notes ring with the pedal | See [the sustain pedal](#the-sustain-pedal). |
 | Sparks | The little sparks where notes hit the keys (pencil marks in the Paper look). |
@@ -78,6 +89,10 @@ On Windows and Mac, Klavuro remembers every video you make. Press **Your videos*
 
 **The keyboard doesn't show all 88 keys.** On purpose. It shows only the range your song uses, so the keys are big enough to see on a phone.
 
-**Do I need to install ffmpeg?** No, Klavuro brings its own. If you already have one installed it uses yours.
+**Do I need to install ffmpeg?** No, Klavuro brings its own.
+
+**On Linux a video opens in another player.** Klavuro plays your videos right in its window when your Linux can play MP4s. If it can't, your own video player opens instead. On Ubuntu and Debian `sudo apt install gstreamer1.0-libav` adds what's missing.
+
+**Klavuro's window doesn't open on Linux.** It draws its window with WebKitGTK, which most systems have. If yours doesn't, Klavuro tells you what to install.
 
 **Something broke.** Please [open an issue](https://github.com/Suma-Udd/klavuro/issues) with the message you got. If it's about a MIDI file, attaching the file helps a lot.
