@@ -123,6 +123,7 @@
         <h3>Windows</h3>
         <p>Open the file, click Install, done. No admin password needed.</p>
         <a class="btn main" data-file="windows-x64-Setup.exe" href="https://github.com/Suma-Udd/notefall/releases/latest">Download for Windows</a>
+        <button type="button" class="hint" data-first>What to click if Windows warns you</button>
       </article>
       <article>
         <h3>Mac</h3>
@@ -155,6 +156,23 @@
   <p><a href="https://www.tiktok.com/@klavuro">TikTok</a><a href="https://www.instagram.com/klavuro/">Instagram</a><a href="https://github.com/Suma-Udd/notefall/issues/new/choose">Report a bug</a><a href="https://github.com/Suma-Udd/notefall/releases">All versions</a></p>
   <details><summary>Credits</summary><p>Klavuro listens with <a href="https://github.com/Yujia-Yan/Transkun">Transkun</a> by Yujia Yan and Zhiyao Duan (MIT) on Windows, and with ByteDance's <a href="https://github.com/bytedance/piano_transcription">piano transcription</a> (MIT) and Spotify's <a href="https://github.com/spotify/basic-pitch">Basic Pitch</a> (Apache 2.0) on Mac and Linux. Videos are written with <a href="https://ffmpeg.org">FFmpeg</a>. The fonts here are Inter, DM Serif Display, Kalam, Patrick Hand and Fredoka, all under the <a href="fonts/OFL.txt">Open Font License</a>.</p></details>
 </footer>
+
+<dialog class="first" id="first" aria-labelledby="first-title" aria-describedby="first-why">
+  <h2 class="sr" id="first-title">If Windows warns you, click More info, then Run anyway</h2>
+  <div class="say" aria-hidden="true"><span>Open the file.</span><span>Click More info.</span><span>Then Run anyway.</span><span>That's it.</span></div>
+  <div class="scene" aria-hidden="true" data-at="in">
+    <div class="win">
+      <strong>Windows protected your PC</strong>
+      <u>More info</u>
+      <em>Unknown publisher</em>
+      <i class="run">Run anyway</i><i>Don't run</i>
+    </div>
+    <img src="img/icon.svg" width="88" height="88" alt="">
+    <svg class="hand" viewBox="0 0 26 34"><path d="M2 2v24l6-5 4 10 4.5-2-4-9.5h8z"/></svg>
+  </div>
+  <p id="first-why">Klavuro isn't signed yet, so Windows doesn't know who made it.</p>
+  <button type="button" class="btn main" data-shut autofocus>Got it</button>
+</dialog>
 
 <aside class="thanks" id="thanks" role="status" hidden>
   <p><b>Your download has started.</b> Klavuro is free. If you like it, you can help keep it going.</p>
