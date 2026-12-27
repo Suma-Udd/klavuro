@@ -6,6 +6,7 @@
 - [Using a recording instead](#using-a-recording-instead)
 - [The sustain pedal](#the-sustain-pedal)
 - [Your own pictures](#your-own-pictures)
+- [Text on your video](#text-on-your-video)
 - [Your videos](#your-videos)
 - [The settings in the app](#the-settings-in-the-app)
 - [Questions](#questions)
@@ -47,11 +48,19 @@ One honest limit: with the pedal down nobody can hear the exact moment a finger 
 
 ## Your own pictures
 
-On Windows and Mac you can put pictures behind the falling notes. Pick one of the five dark looks (Midnight, Sunset, Ocean, Neon or Gold), press **Pictures**, and add as many as you like.
+On Windows and Mac you can put pictures behind the falling notes. Pick one of the five dark looks (Midnight, Sunset, Ocean, Neon or Gold), press **Edit** and then **Add picture**, and add as many as you like.
 
 - Drag a picture along the strip to move it in the song, or pull its edges to make it longer or shorter.
 - Drag the video itself to choose which part of the picture shows.
 - Pictures melt softly into each other, and bright ones get a bit darker, so the notes stay easy to see.
+
+## Text on your video
+
+Also on Windows and Mac: press **Edit** and then **Add text**. It starts with the name of your song, and you can write whatever you like. It works with all ten looks.
+
+- Drag the text on the video to move it, and pull its corner to make it bigger or smaller.
+- On the strip you choose when it comes and how long it stays.
+- The button next to the text field switches between three kinds of letters.
 
 ## Your videos
 
@@ -63,6 +72,7 @@ On Windows and Mac, Klavuro remembers every video you make. Press **Your videos*
 | --- | --- |
 | Format | Phone is 1080 × 1920 for TikTok, Reels and Shorts. YouTube is 1920 × 1080. Square is 1080 × 1080. |
 | Look | Five glowing colour themes and five hand made pages with every note and key named and the chord that's playing. |
+| Start | How long the first note takes to land: **Right away** is 0.3 seconds, **Quick** is 1 and **Calm** is 2.5. Silence at the beginning of a recording gets cut off. It's the button next to **Create Video**, on Windows and Mac. |
 | Title | Text in the top corner. Leave it empty for none. |
 | Sound | **Piano** plays the notes on a piano, a real Steinway on Windows and Mac. **Recording** uses your own audio or video file. **None** makes a silent video. |
 | Smooth motion | 60 frames a second. Turn it off for 30, which renders twice as fast. |
