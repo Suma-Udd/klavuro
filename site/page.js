@@ -237,16 +237,20 @@ else if (/Linux/.test(ua)) { get.textContent = 'Download for Linux'; get.dataset
 /* ---- support: a small button at the top, and a thank you card once a download really starts ---- */
 const SUPPORT = 'https://ko-fi.com/sumayer'; // address of the donation page, nothing shows while it's empty
 const thanks = $('#thanks');
+let thank = () => {};
 if (SUPPORT) {
   for (const a of document.querySelectorAll('[data-give]')) { a.href = SUPPORT; a.hidden = false; }
   let asked = false;
+  thank = () => {
+    if (asked) return;
+    asked = true;
+    thanks.hidden = false; thanks.offsetWidth; thanks.classList.add('on');
+  };
   const away = () => { thanks.classList.remove('on'); setTimeout(() => { thanks.hidden = true; }, calm ? 0 : 400); };
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-file]');
     /* only for the file itself, the release page is somewhere else */
-    if (!a || asked || a.dataset.file.startsWith('windows') || !a.href.includes('/releases/download/')) return;
-    asked = true;
-    setTimeout(() => { thanks.hidden = false; thanks.offsetWidth; thanks.classList.add('on'); }, 900);
+    if (a && !a.dataset.file.startsWith('windows') && a.href.includes('/releases/download/')) setTimeout(thank, 900);
   });
   thanks.addEventListener('click', e => { if (e.target.closest('a,button')) away(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && asked) away(); });
@@ -254,39 +258,45 @@ if (SUPPORT) {
 
 /* ---- Windows: what to click when it doesn't know the app, shown as soon as the download starts ---- */
 {
-  const box = $('#first'), scene = box.querySelector('.scene'), steps = [...box.querySelectorAll('li')];
-  const STAY = [1500, 700, 1500, 700, 1700, 700, 2200]; // how long each moment lasts
-  const STEP = [0, 0, 1, 1, 2, 2, 2];
-  let timer = 0;
-  const spots = ['.file img', '.file img', 'u', 'u', '.run', '.run', '.run'].map(s => scene.querySelector(s));
+  const box = $('#first'), scene = box.querySelector('.scene'), lines = box.querySelectorAll('.say span');
+  /* one moment after the other: name, how long it stays, which line, where the mouse goes */
+  const PLAY = [
+    ['file', 1700, 0, 'img'], ['file tap', 260, 0, 'img'],
+    ['ask', 2100, 1, 'u'], ['ask tap', 260, 1, 'u'],
+    ['more', 1900, 2, '.run'], ['more tap', 300, 2, '.run'],
+    ['done', 2600, 3, '.run'],
+  ];
+  let timer = 0, started = false;
+  const line = n => lines.forEach((s, i) => { s.classList.toggle('on', i === n); s.classList.toggle('gone', i === (n + 3) % 4); });
   const at = k => {
-    scene.dataset.at = k;
-    let el = spots[k], x = el.offsetWidth * .6, y = el.offsetHeight * .55;
-    for (; el && el !== scene; el = el.offsetParent) { x += el.offsetLeft + el.clientLeft; y += el.offsetTop + el.clientTop; }
+    const [name, stay, n, spot] = PLAY[k];
+    let el = scene.querySelector(spot), x = el.offsetWidth * .62, y = el.offsetHeight * .6;
+    for (; el && el !== scene; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; }
     scene.style.setProperty('--x', x + 'px');
     scene.style.setProperty('--y', y + 'px');
-    steps.forEach((li, i) => li.classList.toggle('now', i === STEP[k]));
-    timer = setTimeout(() => at((k + 1) % STAY.length), STAY[k]);
+    scene.dataset.at = name;
+    line(n);
+    timer = setTimeout(at, stay, (k + 1) % PLAY.length);
   };
-  const open = (name, loading) => {
+  const open = loading => {
     if (box.open) return;
-    if (name) $('#first-file').textContent = $('#first-app').textContent = name;
-    $('#first-lead').textContent = loading ? 'Your download has started' : 'The first time you open it';
+    started = loading;
+    scene.dataset.at = 'in';
+    lines.forEach(s => { s.className = ''; });
     box.classList.remove('bye');
     box.showModal();
-    box.scrollTop = 0;
-    if (calm) { scene.dataset.at = 4; steps.forEach(li => li.classList.add('now')); } else at(0);
+    if (calm) { scene.dataset.at = 'more'; lines[1].classList.add('on'); lines[2].classList.add('on'); } else timer = setTimeout(at, 950, 0);
   };
   const shut = () => {
     if (!box.open || box.classList.contains('bye')) return;
     clearTimeout(timer);
     box.classList.add('bye');
-    setTimeout(() => box.close(), calm ? 0 : 260);
+    setTimeout(() => { box.close(); if (started) setTimeout(thank, 500); }, calm ? 0 : 380);
   };
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-first]')) return open();
+    if (e.target.closest('[data-first]')) return open(false);
     const a = e.target.closest('[data-file^=windows]');
-    if (a && a.href.includes('/releases/download/')) setTimeout(open, 500, a.href.split('/').pop(), true);
+    if (a && a.href.includes('/releases/download/')) setTimeout(open, 500, true);
   });
   box.addEventListener('click', e => { if (e.target === box || e.target.closest('[data-shut]')) shut(); });
   box.addEventListener('cancel', e => { e.preventDefault(); shut(); });
