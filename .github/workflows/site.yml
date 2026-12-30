@@ -12,8 +12,10 @@ on:
 permissions:
   contents: read
 
+# The event is part of the name: the check of a pull request that's merged right away
+# counts as main and would otherwise cancel the publishing
 concurrency:
-  group: site-${{ github.ref }}
+  group: site-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -40,7 +42,7 @@ jobs:
 
   publish:
     needs: check
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     permissions:
       contents: read
       pages: write
