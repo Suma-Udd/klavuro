@@ -10,7 +10,7 @@ function follow(v, t) {
 
 {
 const $ = s => document.querySelector(s), root = document.documentElement;
-const MADE = 'v7'; // folder of the current renders, a new name so nobody sees old ones from their cache
+const MADE = 'v8'; // folder of the current renders, a new name so nobody sees old ones from their cache
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = root.classList.contains('touch');
 const tall = matchMedia('(max-width: 640px)'), upright = matchMedia('(orientation: portrait)');
@@ -188,7 +188,7 @@ else main.addEventListener('canplaythrough', ten.load, { once: true });
   const CUES = [0, 7.2, 15.2]; // where each step starts, in seconds
   let v = null, near = false, loop = 0;
   const load = () => {
-    const name = small.matches ? 'app-tall' : 'app-wide';
+    const name = small.matches ? 'window-tall' : 'window-wide';
     v = Object.assign(make(`video/${MADE}/${name}.mp4`), { poster: `img/${MADE}/${name}.jpg` });
     box.replaceChildren(v);
     if (near) start(v);
