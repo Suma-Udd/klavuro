@@ -32,7 +32,7 @@ klavuro song.mid --sustain pedal
 | option | what it does |
 | --- | --- |
 | `-o, --out FILE` | where to save it. Default: next to your song, called `name-klavuro.mp4` |
-| `--format` | `phone` (1080x1920, default), `youtube` (1920x1080) or `square` (1080x1080) |
+| `--format` | `phone` (1080x1920, default), `posting` (the same with [room for the buttons](guide.md#for-tiktok-reels-and-shorts) of TikTok, Reels and Shorts), `youtube` (1920x1080) or `square` (1080x1080) |
 | `--size WxH` | any exact size, like `1440x2560` |
 | `--fps N` | frames per second. Default 60, and 30 renders twice as fast |
 | `--theme` | `default`, `sunset`, `ocean`, `neon`, `gold` (glowing notes on a dark stage), `paper` (sketchbook with note and chord names), `watercolour` (soft paint on cream paper), `washi` (journal: washi tape on a dot grid), `riso` (pink and blue ink print) or `moonlit` (gold notes under a night sky) |
@@ -43,6 +43,9 @@ klavuro song.mid --sustain pedal
 | `--split NOTE` | colour by pitch instead of by track, like `--split C4` |
 | `--lookahead SECONDS` | how much of the future you see above the keys |
 | `--lead-in SECONDS` | wait before the first note lands |
+| `--from SECONDS`, `--to SECONDS` | make only this part of the song |
+| `--close 0..1`, `--lively 0..1` | how close [the camera](guide.md#the-camera) comes and how much it moves. Default 0.85 and 0.6 |
+| `--no-camera` | always show the whole keyboard |
 | `--no-sparks`, `--no-bar-lines`, `--no-progress` | turn those bits off |
 | `--no-hands` | hide the animated hands |
 | `--keep-midi FILE` | save the notes heard in a recording, so you can fix them and render again |

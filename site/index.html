@@ -18,15 +18,15 @@
 <link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=24">
-<link rel="preload" href="img/v6/first-moonlit-wide.jpg" as="image" media="(min-width: 641px) and (pointer: fine), (min-width: 641px) and (orientation: landscape)">
-<link rel="preload" href="img/v6/first-moonlit-mid.jpg" as="image" media="(min-width: 641px) and (orientation: portrait) and (pointer: coarse)">
-<link rel="preload" href="img/v6/first-moonlit-tall.jpg" as="image" media="(max-width: 640px)">
+<link rel="preload" href="img/v7/first-moonlit-wide.jpg" as="image" media="(min-width: 641px) and (pointer: fine), (min-width: 641px) and (orientation: landscape)">
+<link rel="preload" href="img/v7/first-moonlit-mid.jpg" as="image" media="(min-width: 641px) and (orientation: portrait) and (pointer: coarse)">
+<link rel="preload" href="img/v7/first-moonlit-tall.jpg" as="image" media="(max-width: 640px)">
 <script>
 /* phones and tablets get a deck you swipe (deck.js), computers the ten falling looks (looks.js) */
 {
   const touch = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/.test(navigator.userAgent);
   document.documentElement.classList.toggle('touch', touch);
-  for (const src of [touch ? 'deck.js' : 'looks.js', 'page.js?v=24']) document.head.append(Object.assign(document.createElement('script'), { src, async: false }));
+  for (const src of [touch ? 'deck.js' : 'looks.js', 'page.js?v=25']) document.head.append(Object.assign(document.createElement('script'), { src, async: false }));
 }
 </script>
 </head>
