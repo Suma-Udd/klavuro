@@ -234,6 +234,38 @@ if (phone) {
 else if (/Macintosh/.test(ua)) { get.textContent = 'Download for Mac'; get.href = '#download'; }
 else if (/Linux/.test(ua)) { get.textContent = 'Download for Linux'; get.dataset.file = 'linux-x64.tar.gz'; }
 
+/* ---- counting visits and download clicks with GoatCounter: no cookies, nothing that follows anyone ---- */
+{
+  const COUNTER = 'https://klavuro.goatcounter.com/count';
+  /* klavuro.online/#dontcount leaves your own browser out, #count brings it back */
+  let mine = false;
+  try {
+    if (location.hash === '#dontcount') localStorage.setItem('dontcount', '1');
+    if (location.hash === '#count') localStorage.removeItem('dontcount');
+    mine = !!localStorage.getItem('dontcount');
+  } catch {}
+  /* the browsers inside these apps often don't say where the visitor came from */
+  const inApp = /Instagram/.test(ua) ? 'Instagram' : /musical_ly|Bytedance|TikTok/i.test(ua) ? 'TikTok' : '';
+  const count = (path, title, event) => {
+    if (mine || location.hostname !== 'klavuro.online') return;
+    const data = new URLSearchParams({ p: path, t: title, r: document.referrer || inApp, s: screen.width, b: navigator.webdriver ? 153 : 0, q: location.search, rnd: Math.random().toString(36).slice(2, 7) });
+    if (event) data.set('e', 'true');
+    try { navigator.sendBeacon(`${COUNTER}?${data}`); } catch {}
+  };
+  const visit = () => { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', visit); count('/', 'Klavuro'); } };
+  document.addEventListener('visibilitychange', visit);
+  visit();
+  const NAMES = { 'windows-x64-Setup.exe': 'Windows', 'mac-arm64.dmg': 'Mac (Apple chip)', 'mac-x64.dmg': 'Mac (Intel)', 'linux-x64.tar.gz': 'Linux' };
+  const press = e => {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    const name = NAMES[e.target.closest('[data-file]')?.dataset.file];
+    if (name) count(`download ${name}`, `Download for ${name}`, true);
+    else if (phone && e.target.closest('#get')) count('send to my computer', 'Send to my computer', true);
+  };
+  addEventListener('click', press);
+  addEventListener('auxclick', press);
+}
+
 /* ---- support: a small button at the top, and a thank you card once a download really starts ---- */
 const SUPPORT = 'https://ko-fi.com/sumayer'; // address of the donation page, nothing shows while it's empty
 const thanks = $('#thanks');
