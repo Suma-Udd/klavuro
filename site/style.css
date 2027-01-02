@@ -40,7 +40,8 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08}
 .btn .on,[aria-pressed=true] .off{display:none}[aria-pressed=true] .on{display:inline}
 
 /* top: the notes fall out of the headline onto the piano. The piano stays put while you
-   scroll, then the ten looks land on top of it (drawn by looks.js) */
+   scroll, then the ten looks land on top of it (drawn by looks.js).
+   The stage gets a plain height: with aspect-ratio and max-height Safari makes it narrower than the page */
 .hero{position:relative;height:calc(max(100svh,620px) + 125vh);background:var(--bg);transition:background .6s}
 .pin{position:sticky;top:0;height:max(100svh,620px);overflow:hidden}
 #ten{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
@@ -76,7 +77,7 @@ nav .give:active{transform:scale(.96)}
 h1{font-size:clamp(40px,6vw,84px);line-height:1.02;max-width:14em}
 .say>p:not(.fine){max-width:34em;margin-top:16px;font-size:clamp(17px,1.4vw,19px);color:var(--ink2)}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0 14px}
-.stage{position:absolute;isolation:isolate;inset:auto 0 0;width:100%;aspect-ratio:2;max-height:max(380px,calc(100% - 300px));--a:min(14%,100% - 22vw - 60px);--b:min(46%,100% - 22vw)}
+.stage{position:absolute;isolation:isolate;inset:auto 0 0;width:100%;height:min(50vw,max(380px,100% - 300px));--a:min(14%,100% - 22vw - 60px);--b:min(46%,100% - 22vw)}
 .stage::after{content:"";position:absolute;inset:-1px 0 0;z-index:1;background:linear-gradient(var(--bg) var(--a),transparent var(--b))}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .6s}
 .stage video.on{opacity:1}
@@ -268,12 +269,12 @@ video::-webkit-media-controls-start-playback-button{display:none!important}
   .second{display:block;padding-top:26px}.second p{margin-top:8px;max-width:none}
   .say{padding-top:4px}
   .acts{margin:18px 0 10px}
-  .stage{aspect-ratio:2/3;max-height:calc(100% - 90px);--a:calc(100% - max(100svh,620px) + 440px);--b:calc(100% - max(100svh,620px) + 530px)}
+  .stage{height:min(150vw,100% - 90px);--a:calc(100% - max(100svh,620px) + 440px);--b:calc(100% - max(100svh,620px) + 530px)}
   footer{grid-template-columns:minmax(0,1fr)}
 }
 /* a tablet held upright gets its own square render, so the piano fills the room */
 @media(min-width:641px) and (orientation:portrait){
-  .touch .stage{aspect-ratio:1;max-height:calc(100% - 220px);--a:calc(100% - 100svh + 440px);--b:calc(100% - 100svh + 570px)}
+  .touch .stage{height:min(100vw,100% - 220px);--a:calc(100% - 100svh + 440px);--b:calc(100% - 100svh + 570px)}
   .touch h1{font-size:clamp(56px,9vw,92px)}.touch .say>p:not(.fine){font-size:20px;max-width:28em}.touch .say{padding-top:clamp(14px,4vh,60px)}
 }
 @media(min-width:641px) and (max-height:760px){
