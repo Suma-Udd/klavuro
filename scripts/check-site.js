@@ -138,7 +138,7 @@ async function note(page, problems) {
     }
     await page.locator('#first [data-shut]').click({ timeout: 3000 });
     await page.waitForSelector('#first', { state: 'hidden', timeout: 3000 });
-  } catch (e) { problems.push(`the Windows note doesn't work: ${e.message.split('\n')[0]}`); }
+  } catch (e) { problems.push(`the Windows note doesn't work: ${e.message.replace(/\x1b\[\d+m/g, '').split('\n').map(l => l.trim()).filter(Boolean).slice(0, 14).join(' / ')}`); }
 }
 
 (async () => {
@@ -147,7 +147,9 @@ async function note(page, problems) {
   const now = await serve(site), old = before && await serve(before);
   const out = [];
   let broken = 0;
-  await Promise.all(Object.entries(SIZES).map(async ([label, size]) => {
+  /* three at a time, more of them slow each other down until they look broken */
+  const waiting = Object.entries(SIZES);
+  const check = async ([label, size]) => {
     const problems = [], changes = new Map();
     const page = await visit(browser, now.address, size, problems);
     await page.screenshot({ path: path.join(SHOTS, `${label}.png`) });
@@ -168,7 +170,8 @@ async function note(page, problems) {
     out.push(`### ${problems.length ? '❌' : '✅'} ${label} (${size.viewport.width} × ${size.viewport.height})`, ...new Set(problems.map(p => `- ${p}`)));
     if (changes.size) out.push('', `Looks different than before (${changes.size}), fine if that was the plan:`, ...[...changes].slice(0, 30).map(([k, w]) => `- ${k}: ${w.join(', ')}`));
     out.push('');
-  }));
+  };
+  await Promise.all([1, 2, 3].map(async () => { while (waiting.length) await check(waiting.shift()); }));
   await browser.close(); now.close(); old && old.close();
   const report = [broken ? '## The website is broken, it will not go online' : '## The website works', '', ...out].join('\n');
   console.log(report);
