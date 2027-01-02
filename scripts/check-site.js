@@ -1,7 +1,9 @@
-// Opens the website like a visitor would, on six screen sizes, and fails if something is broken.
+// Opens the website like a visitor would, on many screen sizes, and fails if something is broken.
 // Run: node scripts/check-site.js site [older copy of site]
+// BROWSER=webkit is what Safari and every browser on iPhones and iPads use, BROWSER=firefox is Firefox, Chrome is the default.
 // With an older copy it also lists everything that looks different from it, so a side effect gets noticed.
-const { chromium } = require(process.env.PLAYWRIGHT || 'playwright-core');
+const BROWSER = process.env.BROWSER || 'chromium';
+const engine = require(process.env.PLAYWRIGHT || 'playwright-core')[BROWSER];
 const http = require('http'), fs = require('fs'), path = require('path');
 
 const [site = 'site', before] = process.argv.slice(2);
@@ -9,10 +11,11 @@ const SHOTS = process.env.SHOTS || 'shots';
 const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const computer = (width, height) => ({ viewport: { width, height }, userAgent: WINDOWS });
-const touch = (width, height) => ({ viewport: { width, height }, userAgent: IPHONE, hasTouch: true, isMobile: true });
+/* Firefox can't pretend to be a phone, there the name of the device has to be enough */
+const touch = (width, height) => ({ viewport: { width, height }, userAgent: IPHONE, hasTouch: true, ...(BROWSER !== 'firefox' && { isMobile: true }) });
 const SIZES = {
   'big PC': computer(2552, 1295), 'laptop': computer(1366, 768), 'small window': computer(1000, 600),
-  'tablet': touch(768, 1024), 'phone': touch(390, 844), 'small phone': touch(320, 568),
+  'tablet': touch(768, 1024), 'tablet sideways': touch(1180, 688), 'tablet split': touch(590, 688), 'phone sideways': touch(844, 330), 'phone': touch(390, 844), 'small phone': touch(320, 568),
 };
 const FILES = ['windows-x64-Setup.exe', 'mac-arm64.dmg', 'mac-x64.dmg', 'linux-x64.tar.gz'];
 
@@ -79,6 +82,12 @@ const inspect = page => page.evaluate(async () => {
   const title = getComputedStyle(top.querySelector('h1')).fontFamily;
   for (const p of top.querySelectorAll('p')) if (getComputedStyle(p).fontFamily === title) bad.push(`${name(p)} is in the headline's font`);
 
+  /* the big video at the top goes from edge to edge */
+  for (const el of document.querySelectorAll('#stage, #stage video')) {
+    const b = el.getBoundingClientRect();
+    if (Math.abs(b.left) > 1 || Math.abs(b.right - wide) > 1) bad.push(`the top video doesn't fill the page (${Math.round(b.left)} to ${Math.round(b.right)} px on ${wide})`);
+  }
+
   document.documentElement.style.scrollBehavior = 'auto';
   for (const el of document.querySelectorAll('nav a, nav a img, .hero h1, .hero h1 ~ p, .acts *, main h2, main .btn, main summary, main img, footer a')) {
     if (el.closest('svg') && el.tagName !== 'svg') continue;
@@ -103,6 +112,22 @@ const inspect = page => page.evaluate(async () => {
   return bad;
 });
 
+/* turning a phone or tablet: the video fills the page again, in the shape for it, and the look stays */
+async function turn(page, size, problems) {
+  const { width, height } = size.viewport, look = () => page.evaluate(() => `${document.documentElement.dataset.look} (${document.querySelector('.card.now b')?.textContent})`);
+  const before = await look();
+  await page.evaluate(() => document.querySelector('.cards').scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  for (const [w, h] of [[height, width], [width, height]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.waitForTimeout(1500);
+    const [left, right, wide] = await page.evaluate(() => { const b = document.querySelector('#stage').getBoundingClientRect(); return [b.left, b.right, document.documentElement.clientWidth]; });
+    if (Math.abs(left) > 1 || Math.abs(right - wide) > 1) problems.push(`after turning it, the top video doesn't fill the page (${Math.round(left)} to ${Math.round(right)} px on ${wide})`);
+    if (await look() !== before) problems.push(`turning it changed the look from ${before} to ${await look()}`);
+  }
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+}
+
 /* the note about the Windows warning */
 async function note(page, problems) {
   await page.evaluate(() => document.querySelector('main [data-file^=windows]').click());
@@ -113,16 +138,18 @@ async function note(page, problems) {
     }
     await page.locator('#first [data-shut]').click({ timeout: 3000 });
     await page.waitForSelector('#first', { state: 'hidden', timeout: 3000 });
-  } catch (e) { problems.push(`the Windows note doesn't work: ${e.message.split('\n')[0]}`); }
+  } catch (e) { problems.push(`the Windows note doesn't work: ${e.message.replace(/\x1b\[\d+m/g, '').split('\n').map(l => l.trim()).filter(Boolean).slice(0, 14).join(' / ')}`); }
 }
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
-  const browser = await chromium.launch(process.env.CHROME_CHANNEL ? { channel: process.env.CHROME_CHANNEL } : {});
+  const browser = await engine.launch(process.env.CHROME_CHANNEL && BROWSER === 'chromium' ? { channel: process.env.CHROME_CHANNEL } : {});
   const now = await serve(site), old = before && await serve(before);
   const out = [];
   let broken = 0;
-  await Promise.all(Object.entries(SIZES).map(async ([label, size]) => {
+  /* three at a time, more of them slow each other down until they look broken */
+  const waiting = Object.entries(SIZES);
+  const check = async ([label, size]) => {
     const problems = [], changes = new Map();
     const page = await visit(browser, now.address, size, problems);
     await page.screenshot({ path: path.join(SHOTS, `${label}.png`) });
@@ -136,13 +163,15 @@ async function note(page, problems) {
       await other.context().close();
     }
     problems.push(...await inspect(page));
+    if (size.hasTouch) await turn(page, size, problems);
     await note(page, problems);
     await page.context().close();
     broken += problems.length;
     out.push(`### ${problems.length ? '❌' : '✅'} ${label} (${size.viewport.width} × ${size.viewport.height})`, ...new Set(problems.map(p => `- ${p}`)));
     if (changes.size) out.push('', `Looks different than before (${changes.size}), fine if that was the plan:`, ...[...changes].slice(0, 30).map(([k, w]) => `- ${k}: ${w.join(', ')}`));
     out.push('');
-  }));
+  };
+  await Promise.all([1, 2, 3].map(async () => { while (waiting.length) await check(waiting.shift()); }));
   await browser.close(); now.close(); old && old.close();
   const report = [broken ? '## The website is broken, it will not go online' : '## The website works', '', ...out].join('\n');
   console.log(report);

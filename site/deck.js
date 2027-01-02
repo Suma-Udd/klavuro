@@ -9,7 +9,7 @@ function deck({ made, look, calm, file, make, start, stop, tune, pick }) {
     ['washi', 'Journal', '#faf8f3', '#383234', '400 24px "NF Patrick"'], ['gold', 'Gold', '#0b0906', '#ffc85a', '600 21px "NF Display"'],
   ];
   const $ = s => document.querySelector(s), box = $('#deck'), second = $('#second');
-  let at = ALL.findIndex(l => l[0] === look), on = -1, film = null, seen = false, wait = 0, tick = 0;
+  let at = ALL.findIndex(l => l[0] === look), on = -1, film = null, seen = false, wait = 0, tick = 0, byHand = false;
 
   box.append(second);
   second.lastElementChild.textContent = 'Swipe through them. This page turns into the one you stop on.';
@@ -46,15 +46,20 @@ function deck({ made, look, calm, file, make, start, stop, tune, pick }) {
     }
     if (fresh && ALL[at][0] !== look) pick(look = ALL[at][0]);
   }
+  const nearest = () => Math.max(0, Math.min(9, Math.round(row.scrollLeft / pace())));
+  /* turning the device makes the browser scroll by itself, some time later too. That's no swipe: the same card stays */
+  const rest = () => { if (byHand) settle(); else if (nearest() !== at) to(at, false); };
+  const soon = () => { clearTimeout(wait); wait = setTimeout(rest, 130); };
+  const turned = () => { byHand = false; to(at, false); soon(); };
+  for (const how of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin']) row.addEventListener(how, () => { byHand = true; }, { passive: true });
   row.addEventListener('scroll', () => {
-    clearTimeout(wait); wait = setTimeout(settle, 130);
+    soon();
     tick ||= requestAnimationFrame(() => {
       tick = 0;
-      const i = Math.max(0, Math.min(9, Math.round(row.scrollLeft / pace())));
-      if (i !== at) mark(i);
+      if (byHand && nearest() !== at) mark(nearest());
     });
   }, { passive: true });
-  [cards, dots].forEach(set => set.forEach((b, i) => b.addEventListener('click', () => to(i))));
+  [cards, dots].forEach(set => set.forEach((b, i) => b.addEventListener('click', () => { byHand = true; to(i); })));
 
   return {
     now: () => null,
@@ -63,7 +68,7 @@ function deck({ made, look, calm, file, make, start, stop, tune, pick }) {
     start() {
       mark(at);
       to(at, false);
-      new ResizeObserver(() => to(at, false)).observe(row);
+      new ResizeObserver(turned).observe(row);
       new IntersectionObserver(([e], o) => { if (e.isIntersecting) { box.classList.add('in'); second.classList.add('in'); o.disconnect(); } }, { threshold: .15 }).observe(row);
       new IntersectionObserver(([e]) => {
         seen = e.intersectionRatio > .45;
